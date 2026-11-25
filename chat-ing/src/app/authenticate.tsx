@@ -11,10 +11,13 @@ import CountryPicker, {
 import { chatIcon } from "@/data/images";
 import { getExampleNumber, CountryCode as PhoneCountryCode } from "libphonenumber-js";
 import examples from "libphonenumber-js/mobile/examples";
+import { useTranslation } from "react-i18next";
+import CommonTop from "@/components/commons/CommonTop";
 
 
 export default function AuthenticateScreen() {
 
+    const { t } = useTranslation();
     const { theme } = useTheme();
 
     /* Common informations for the mobile number including the country code,
@@ -44,6 +47,9 @@ export default function AuthenticateScreen() {
                 backgroundColor: theme.background,
             }}>
 
+            {/*Theme setting top component*/}
+            <CommonTop />
+
             {/*Main container of the screen, with phone number input and country code selection
             also the otp screen*/}
             <View className="flex w-full h-full items-center flex-col gap-5 p-5 mt-20"
@@ -58,14 +64,17 @@ export default function AuthenticateScreen() {
 
                 {sentOtp ?
                     <>
-                        <Text className="text-4xl font-bold text-start w-full">
-                            Enter OTP
+                        <Text className="text-4xl p-2 font-bold text-start w-full"
+                            style={{
+                                color: theme.textPrimary
+                            }}>
+                            {t('auth.otp')}
                         </Text>
 
                         {/*OTP Input*/}
                         <Input value={otp}
                             onChangeText={(text) => setOtp(text)}
-                            placeholder="Enter 6 digit OTP send to your device"
+                            placeholder={t('auth.input_placeholderr_otp')}
                             keyboardType="numeric"
                             limit={6}
                             textStyle={{
@@ -74,17 +83,17 @@ export default function AuthenticateScreen() {
                         />
 
                         <Button
-                            title="Verify"
+                            title={t('auth.verify')}
                         />
 
                     </>
                     : <>
                         {/*Phone number input*/}
                         <Text
-                            className="text-4xl font-bold w-full text-start"
+                            className="text-4xl p-2 font-bold w-full text-start"
                             style={{ color: theme.textPrimary }}
                         >
-                            Phone Number
+                            {t('auth.phone_no')}
                         </Text>
 
                         <View className="flex gap-2 items-center flex-row">
@@ -101,7 +110,9 @@ export default function AuthenticateScreen() {
                                 alignItems: "center",
                                 gap: 2
                             }}>
-                                <Text>
+                                <Text style={{
+                                    color: theme.textSecondary
+                                }}>
                                     {callingCode && callingCode.length > 0 ? `+${callingCode}` : ""}
                                 </Text>
 
@@ -112,6 +123,14 @@ export default function AuthenticateScreen() {
                                     withEmoji
                                     withCallingCode
                                     onSelect={onSelect}
+                                    theme={{
+                                        backgroundColor: theme.background,
+                                        onBackgroundTextColor: theme.textPrimary,
+                                        primaryColor: theme.textPrimary,
+                                        primaryColorVariant: theme.textSecondary,
+                                        filterPlaceholderTextColor: theme.textSecondary,
+                                        fontSize: 15,
+                                    }}
                                 />
                             </View>
 
@@ -119,7 +138,7 @@ export default function AuthenticateScreen() {
                             <Input
                                 value={ph}
                                 onChangeText={(text: string) => setPh(text)}
-                                placeholder="Enter your phone number"
+                                placeholder={t('auth.input_placeholder_ph')}
                                 keyboardType="phone-pad"
                                 componentStyle={{
                                     width: "auto",
@@ -129,7 +148,7 @@ export default function AuthenticateScreen() {
                             />
                         </View>
 
-                        <Button title="Get OTP"
+                        <Button title={t('auth.get_otp')}
                             onPress={() => setSendOtp(true)}
                         /></>}
             </View>

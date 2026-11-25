@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "Ayo gunakan ",
+    "app_name": "ChatIng",
+    "description": "Kata-kata berbicara lebih keras dan menyampaikan lebih banyak.",
+    "get_started": "Mulai"
+  },
+  "auth": {
+    "phone_no": "Nomor Telepon",
+    "input_placeholder_ph": "Masukkan nomor teleponmu",
+    "get_otp": "Dapatkan OTP",
+    "otp": "Masukkan OTP",
+    "input_placeholderr_otp": "Masukkan 6 digit OTP yang dikirim ke perangkatmu",
+    "verify": "Verifikasi"
+  }
+}

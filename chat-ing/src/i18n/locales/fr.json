@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "Faisons ",
+    "app_name": "ChatIng",
+    "description": "Les mots parlent plus fort que les gens et en disent plus.",
+    "get_started": "Commencer"
+  },
+  "auth": {
+    "phone_no": "Numéro de téléphone",
+    "input_placeholder_ph": "Entrez votre numéro de téléphone",
+    "get_otp": "Obtenir le code",
+    "otp": "Entrez le code",
+    "input_placeholderr_otp": "Entrez le code à 6 chiffres envoyé sur votre appareil",
+    "verify": "Vérifier"
+  }
+}

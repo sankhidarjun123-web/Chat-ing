@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "ચાલો કરીએ ",
+    "app_name": "ChatIng",
+    "description": "શબ્દો લોકો કરતા મોટેથી બોલે છે, અને ઘણું બધું કહે છે.",
+    "get_started": "શરૂ કરો"
+  },
+  "auth": {
+    "phone_no": "ફોન નંબર",
+    "input_placeholder_ph": "તમારો ફોન નંબર દાખલ કરો",
+    "get_otp": "OTP મેળવો",
+    "otp": "OTP દાખલ કરો",
+    "input_placeholderr_otp": "તમારા ઉપકરણ પર મોકલેલ 6 અંકનો OTP દાખલ કરો",
+    "verify": "ચકાસો"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "لنقم بـ ",
+    "app_name": "ChatIng",
+    "description": "الكلمات تعبر أكثر من الأشخاص، وتقول المزيد.",
+    "get_started": "ابدأ الآن"
+  },
+  "auth": {
+    "phone_no": "رقم الهاتف",
+    "input_placeholder_ph": "أدخل رقم هاتفك",
+    "get_otp": "احصل على رمز التحقق",
+    "otp": "أدخل رمز التحقق",
+    "input_placeholderr_otp": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى جهازك",
+    "verify": "تحقق"
+  }
+}

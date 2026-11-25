@@ -2,16 +2,20 @@ import { Platform, View, Text, Image } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { chatHome } from '@/data/images';
 import Button from '@/components/commons/Button';
-import { useTheme } from '@/theme/ThemeProvider';
 import { router } from 'expo-router';
-
+import { useTranslation } from "react-i18next";
+import CommonTop from '@/components/commons/CommonTop';
+import { useTheme } from '@/theme/ThemeProvider';
 
 export default function HomeScreen() {
 
+  const { t } = useTranslation();
   const { theme } = useTheme();
-
   return (
     <SafeAreaView edges={['bottom']} className="flex-1">
+
+      {/*Theme setting top component*/}
+      <CommonTop />
 
       {/*Main component*/}
       <View className={`flex-1 w-full relative  ${Platform.OS === "web" ? "grid md:grid-cols-2" : "flex-col flex"}`}>
@@ -25,16 +29,16 @@ export default function HomeScreen() {
         >
           <Text
             style={{ color: theme.textPrimary }}
-            className="text-4xl font-bold"
+            className="text-4xl font-bold p-2"
           >
-            Welcome to <Text style={{ color: theme.accent }} className="text-4xl font-bold" >Chat-ing</Text>
+            {t("landing.title")} <Text style={{ color: theme.accent }} className="text-4xl font-bold" >{t("landing.app_name")}</Text>
           </Text>
 
           <Text
             style={{ color: theme.textSecondary }}
             className="text-lg text-center"
           >
-            Words speak louder than people, and says more.
+            {t("landing.description")}
           </Text>
         </View>
 
@@ -60,21 +64,21 @@ export default function HomeScreen() {
               style={{ color: theme.textPrimary }}
               className="text-4xl font-bold"
             >
-              Welcome to <Text style={{ color: theme.accent }} className="text-4xl font-bold" >Chat-ing</Text>
+              {t("landing.title")} <Text style={{ color: theme.accent }} className="text-4xl font-bold" >{t("landing.app_name")}</Text>
             </Text>
 
             <Text
               style={{ color: theme.textSecondary }}
               className="text-lg text-center"
             >
-              Words speak louder than people, and says more.
+              {t("landing.description")}
             </Text>
           </View>
 
           {/*Get Started*/}
           <Button
-            title="Get Started"
-            onPress={ () => router.replace("/authenticate") }
+            title={t("landing.get_started")}
+            onPress={() => router.replace("/authenticate")}
           />
         </View>
       </View>

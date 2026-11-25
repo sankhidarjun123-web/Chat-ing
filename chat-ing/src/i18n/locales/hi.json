@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "चलो शुरू करते हैं ",
+    "app_name": "ChatIng",
+    "description": "शब्द इंसानों से ज़्यादा बोलते हैं और बहुत कुछ कहते हैं।",
+    "get_started": "शुरू करें"
+  },
+  "auth": {
+    "phone_no": "फ़ोन नंबर",
+    "input_placeholder_ph": "अपना फ़ोन नंबर दर्ज करें",
+    "get_otp": "OTP प्राप्त करें",
+    "otp": "OTP दर्ज करें",
+    "input_placeholderr_otp": "अपने डिवाइस पर भेजा गया 6 अंकों का OTP दर्ज करें",
+    "verify": "सत्यापित करें"
+  }
+}

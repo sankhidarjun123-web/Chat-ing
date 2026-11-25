@@ -1,6 +1,7 @@
 import { Stack } from "expo-router";
 import { ThemeProvider } from "../theme/ThemeProvider";
 import "../global.css";
+import "@/i18n";
 
 export default function TabLayout() {
 

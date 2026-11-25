@@ -1,0 +1,17 @@
+{
+    "landing": {
+        "title": "Let's do ",
+        "app_name": "ChatIng",
+        "description": "Words speak louder than people, and says more.",
+        "get_started": "Get Started"
+    },
+
+    "auth": {
+        "phone_no": "Phone Number",
+        "input_placeholder_ph": "Enter your phone number",
+        "get_otp": "Get OTP",
+        "otp": "Enter OTP",
+        "input_placeholderr_otp": "Enter 6 digit OTP send to your device",
+        "verify": "Verify"
+    }
+}

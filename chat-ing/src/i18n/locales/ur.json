@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "چلو کرتے ہیں ",
+    "app_name": "ChatIng",
+    "description": "الفاظ لوگوں سے زیادہ بلند بولتے ہیں اور بہت کچھ کہتے ہیں۔",
+    "get_started": "شروع کریں"
+  },
+  "auth": {
+    "phone_no": "فون نمبر",
+    "input_placeholder_ph": "اپنا فون نمبر درج کریں",
+    "get_otp": "OTP حاصل کریں",
+    "otp": "OTP درج کریں",
+    "input_placeholderr_otp": "اپنے آلے پر موصول ہونے والا 6 ہندسوں کا OTP درج کریں",
+    "verify": "تصدیق کریں"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "Los geht's mit ",
+    "app_name": "ChatIng",
+    "description": "Worte sagen mehr als Menschen und drücken alles aus.",
+    "get_started": "Loslegen"
+  },
+  "auth": {
+    "phone_no": "Telefonnummer",
+    "input_placeholder_ph": "Gib deine Telefonnummer ein",
+    "get_otp": "OTP anfordern",
+    "otp": "OTP eingeben",
+    "input_placeholderr_otp": "Gib den 6-stelligen OTP ein, der an dein Gerät gesendet wurde",
+    "verify": "Bestätigen"
+  }
+}

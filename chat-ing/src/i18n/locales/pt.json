@@ -1,0 +1,16 @@
+{
+  "landing": {
+    "title": "Vamos fazer ",
+    "app_name": "ChatIng",
+    "description": "As palavras falam mais alto do que as pessoas, e dizem mais.",
+    "get_started": "Começar"
+  },
+  "auth": {
+    "phone_no": "Número de Telefone",
+    "input_placeholder_ph": "Digite seu número de telefone",
+    "get_otp": "Obter OTP",
+    "otp": "Digite o OTP",
+    "input_placeholderr_otp": "Digite o OTP de 6 dígitos enviado para o seu dispositivo",
+    "verify": "Verificar"
+  }
+}

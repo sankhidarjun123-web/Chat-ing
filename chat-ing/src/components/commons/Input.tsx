@@ -32,6 +32,7 @@ const Input = (
             value={value}
             onChangeText={handleChangeText}
             placeholder={placeholder}
+            placeholderTextColor={textStyle.color || theme.textPrimary}
             secureTextEntry={secureTextEntry}
             keyboardType={keyboardType}
             style={[{
