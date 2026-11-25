@@ -12,7 +12,7 @@ export default function HomeScreen() {
   const { t } = useTranslation();
   const { theme } = useTheme();
   return (
-    <SafeAreaView edges={['bottom']} className="flex-1">
+    <SafeAreaView className="flex-1">
 
       {/*Theme setting top component*/}
       <CommonTop />
@@ -25,7 +25,7 @@ export default function HomeScreen() {
           style={{
             backgroundColor: theme.background
           }}
-          className={`z-50 absolute top-0 w-full p-12 pt-16 flex items-center ${Platform.OS === "web" && "hidden"} gap-2 rounded-b-full`}
+          className={`z-50 absolute top-0 w-full p-12 pt-5 flex items-center ${Platform.OS === "web" && "hidden"} gap-2 rounded-b-full`}
         >
           <Text
             style={{ color: theme.textPrimary }}

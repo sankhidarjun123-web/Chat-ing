@@ -1,9 +1,9 @@
 {
   "landing": {
-    "title": "畅聊在 ",
+    "title": "一起来用 ",
     "app_name": "ChatIng",
-    "description": "字字珠玑，声声入心。",
-    "get_started": "立即开始"
+    "description": "文字胜于言语，倾诉更多心声。",
+    "get_started": "开始使用"
   },
   "auth": {
     "phone_no": "手机号码",
@@ -12,5 +12,8 @@
     "otp": "输入验证码",
     "input_placeholderr_otp": "请输入发送至您设备的6位验证码",
     "verify": "验证"
+  },
+  "common": {
+    "language": "语言"
   }
 }

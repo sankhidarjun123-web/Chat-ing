@@ -12,5 +12,8 @@
     "otp": "OTP दर्ज करें",
     "input_placeholderr_otp": "अपने डिवाइस पर भेजा गया 6 अंकों का OTP दर्ज करें",
     "verify": "सत्यापित करें"
+  },
+  "common": {
+    "language": "भाषा"
   }
 }

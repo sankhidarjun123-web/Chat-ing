@@ -2,7 +2,7 @@
   "landing": {
     "title": "Los geht's mit ",
     "app_name": "ChatIng",
-    "description": "Worte sagen mehr als Menschen und drücken alles aus.",
+    "description": "Worte sagen mehr als Menschen und erzählen ihre eigene Geschichte.",
     "get_started": "Loslegen"
   },
   "auth": {
@@ -12,5 +12,8 @@
     "otp": "OTP eingeben",
     "input_placeholderr_otp": "Gib den 6-stelligen OTP ein, der an dein Gerät gesendet wurde",
     "verify": "Bestätigen"
+  },
+  "common": {
+    "language": "Sprache"
   }
 }

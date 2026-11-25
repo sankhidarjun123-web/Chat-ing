@@ -12,5 +12,8 @@
     "otp": "Introduce el código",
     "input_placeholderr_otp": "Introduce el código de 6 dígitos enviado a tu dispositivo",
     "verify": "Verificar"
+  },
+  "common": {
+    "language": "Idioma"
   }
 }

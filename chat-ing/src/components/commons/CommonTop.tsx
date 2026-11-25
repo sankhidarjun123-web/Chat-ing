@@ -3,21 +3,36 @@ import Button from "./Button";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Moon, Sun } from "lucide-react-native";
 import Selector from "./Selector";
-
-
+import { languages } from "@/i18n/languages";
+import { changeAppLanguage } from "@/i18n";
+import { getLanguageByCode } from "@/i18n/languages";
+import { useTranslation } from "react-i18next";
 const CommonTop = () => {
+    const { t, i18n } = useTranslation();
+    const currentLanguageCode = (
+        i18n.resolvedLanguage || i18n.language || "en"
+    ).split("-")[0];
 
+    const currentLanguageLabel =
+        getLanguageByCode(currentLanguageCode)?.nativeName || "English";
+
+    const languageOptions = languages.map((language) => ({
+        label: `${language.nativeName} (${language.name})`,
+        value: language.code,
+        onPress: async () => await changeAppLanguage(language.code),
+        highlight: language.code === currentLanguageCode,
+    }));
     const { theme, mode, toggleTheme } = useTheme();
 
-    return <View className='w-full pt-5 pr-5 flex flex-row items-center justify-end'
+    return <View className='w-full pt-5 pr-5 flex flex-row items-center justify-end gap-5'
         style={{
             backgroundColor: theme.background
         }}
     >
 
         {/*Language selector*/}
-        <Selector title="Language" />
-        
+        <Selector title={`${t('common.language')}: ${currentLanguageLabel}`} options={languageOptions} />
+
         {/*The button to change toggle the theme*/}
         <Button
             icon={mode === "light" ? Moon : Sun}

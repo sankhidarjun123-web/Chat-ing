@@ -1,6 +1,6 @@
 {
   "landing": {
-    "title": "はじめよう：",
+    "title": "はじめよう ",
     "app_name": "ChatIng",
     "description": "言葉は人よりも雄弁に、多くを語る。",
     "get_started": "はじめる"
@@ -9,8 +9,11 @@
     "phone_no": "電話番号",
     "input_placeholder_ph": "電話番号を入力してください",
     "get_otp": "認証コードを取得",
-    "otp": "認証コードを入力",
+    "otp": "認証コードの入力",
     "input_placeholderr_otp": "デバイスに送信された6桁の認証コードを入力してください",
     "verify": "確認"
+  },
+  "common": {
+    "language": "言語"
   }
 }

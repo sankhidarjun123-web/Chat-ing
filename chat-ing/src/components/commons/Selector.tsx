@@ -8,14 +8,16 @@ type SelectorOptions = {
     label?: string;
     value: string;
     icon?: LucideIcon;
-    onPress: () => void;
+    onPress: (...args: any[]) => any | Promise<any>;
+    highlight?: boolean;
 }
-const Selector = ({ title, componentStyle, textStyle, options = [], selectorStyle }: {
+const Selector = ({ title, componentStyle, textStyle, options = [], selectorStyle, selectedValue }: {
     title?: string;
     componentStyle?: ViewStyle;
     textStyle?: TextStyle;
     options?: SelectorOptions[];
     selectorStyle?: ViewStyle;
+    selectedValue?: string;
 }) => {
 
     const { theme } = useTheme();
@@ -30,7 +32,7 @@ const Selector = ({ title, componentStyle, textStyle, options = [], selectorStyl
             borderRadius: componentStyle?.borderRadius || 50,
             backgroundColor: componentStyle?.backgroundColor || theme.surfaceSecondary,
         }}>
-            <Pressable className="flex flex-row gap-2" onClick={() => setVisible(prev => !prev)}>
+            <Pressable className="flex flex-row gap-2" onPress={() => setVisible(prev => !prev)}>
                 <Text style={{
                     ...textStyle,
                     color: textStyle?.color || theme.textPrimary
@@ -65,20 +67,23 @@ const Selector = ({ title, componentStyle, textStyle, options = [], selectorStyl
                     nestedScrollEnabled
                     keyboardShouldPersistTaps="handled"
                 >
-                    {options?.map((option: SelectorOptions, i: number) => {
+                    {options?.map((option: SelectorOptions) => {
                         const Icon = option.icon;
 
                         return <Pressable
-                            key={i}
+                            key={option.value}
                             onPress={option.onPress}
                             className="p-3 flex flex-row items-center"
+                            style={{
+                                backgroundColor: option.highlight ? theme.surface : (selectorStyle?.backgroundColor || componentStyle?.backgroundColor || theme.surfaceSecondary)
+                            }}
                         >
-                            {Icon && <Icon color={theme.textSecondary}/>}
+                            {Icon && <Icon color={option.highlight ? theme.textPrimary : (textStyle?.color || theme.textSecondary)}/>}
                             <Text style={{
-                                color: textStyle?.color || theme.textSecondary
+                                color: option.highlight ? theme.textPrimary : (textStyle?.color || theme.textSecondary)
                             }}
                             >
-                                {option.value}
+                                {option.label}
                             </Text>
                         </Pressable>
                     })}

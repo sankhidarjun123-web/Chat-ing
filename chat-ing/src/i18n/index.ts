@@ -1,7 +1,8 @@
 
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-
+import { getLanguageByCode, defaultLanguage } from "./languages";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 // English (default)
 import en from "./locales/en.json";
 
@@ -57,6 +58,9 @@ const resources = {
     id: { translation: id },
 };
 
+
+const LANGUAGE_KEY = "app_language";
+
 i18n
     .use(initReactI18next)
     .init({
@@ -68,5 +72,41 @@ i18n
             escapeValue: false,
         },
     });
+
+
+// Change application language
+export const changeAppLanguage = async (languageCode: string) => {
+    const language = getLanguageByCode(languageCode);
+
+    if (!language) {
+        console.warn(`Unsupported language: ${languageCode}`);
+        return false;
+    }
+
+    await i18n.changeLanguage(language.code);
+
+    await AsyncStorage.setItem(LANGUAGE_KEY, language.code);
+
+    return true;
+};
+
+// Get currently selected language
+export const getCurrentLanguage = () => {
+    const currentCode = i18n.resolvedLanguage || i18n.language;
+
+    return (
+        getLanguageByCode(currentCode) ||
+        getLanguageByCode(defaultLanguage)!
+    );
+};
+
+
+export const initializeLanguage = async () => {
+    const savedLanguage = await AsyncStorage.getItem(LANGUAGE_KEY);
+
+    const language = getLanguageByCode(savedLanguage || "en");
+
+    await i18n.changeLanguage(language?.code || "en");
+};
 
 export default i18n;

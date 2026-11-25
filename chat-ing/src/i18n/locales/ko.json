@@ -2,7 +2,7 @@
   "landing": {
     "title": "시작해 볼까요, ",
     "app_name": "ChatIng",
-    "description": "말보다 확실한 표현, 더 많은 이야기를 전합니다.",
+    "description": "말보다 강력한 텍스트로 더 많은 이야기를 나누세요.",
     "get_started": "시작하기"
   },
   "auth": {
@@ -12,5 +12,8 @@
     "otp": "인증번호",
     "input_placeholderr_otp": "기기로 전송된 6자리 인증번호를 입력하세요",
     "verify": "확인"
+  },
+  "common": {
+    "language": "언어"
   }
 }

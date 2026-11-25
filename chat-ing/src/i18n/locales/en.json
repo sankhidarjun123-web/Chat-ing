@@ -13,5 +13,9 @@
         "otp": "Enter OTP",
         "input_placeholderr_otp": "Enter 6 digit OTP send to your device",
         "verify": "Verify"
+    },
+
+    "common": {
+        "language": "Language"
     }
 }

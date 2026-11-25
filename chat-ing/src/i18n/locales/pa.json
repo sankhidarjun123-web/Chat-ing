@@ -1,16 +1,19 @@
 {
   "landing": {
-    "title": "ਆਓ ਸ਼ੁਰੂ ਕਰੀਏ ",
+    "title": "آਓ ਕਰੀਏ ",
     "app_name": "ChatIng",
-    "description": "ਸ਼ਬਦ ਇਨਸਾਨਾਂ ਨਾਲੋਂ ਵੱਧ ਬੋਲਦੇ ਹਨ ਅਤੇ ਬਹੁਤ ਕੁਝ ਆਖਦੇ ਹਨ।",
+    "description": "ਸ਼ਬਦ ਇਨਸਾਨਾਂ ਨਾਲੋਂ ਵੱਧ ਬੋਲਦੇ ਹਨ, ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ ਕਹਿੰਦੇ ਹਨ।",
     "get_started": "ਸ਼ੁਰੂ ਕਰੋ"
   },
   "auth": {
     "phone_no": "ਫ਼ੋਨ ਨੰਬਰ",
-    "input_placeholder_ph": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਦਾਖل ਕਰੋ",
+    "input_placeholder_ph": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
     "get_otp": "OTP ਪ੍ਰਾਪਤ ਕਰੋ",
-    "otp": "OTP ਦਾਖਲ ਕਰੋ",
-    "input_placeholderr_otp": "ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਭੇਜਿਆ 6 ਅੰਕਾਂ ਦਾ OTP ਦਾਖਲ ਕਰੋ",
+    "otp": "OTP ਦਰਜ ਕਰੋ",
+    "input_placeholderr_otp": "ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਭੇਜਿਆ 6 ਅੰਕਾਂ ਦਾ OTP ਦਰਜ ਕਰੋ",
     "verify": "ਤਸਦੀਕ ਕਰੋ"
+  },
+  "common": {
+    "language": "ਭਾਸ਼ਾ"
   }
 }
