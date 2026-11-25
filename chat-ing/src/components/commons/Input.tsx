@@ -1,6 +1,5 @@
 import { TextInput, TextStyle, ViewStyle } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
-import { useEffect } from "react";
 
 
 const Input = (

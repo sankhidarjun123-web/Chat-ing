@@ -2,6 +2,8 @@ import { View } from "react-native";
 import Button from "./Button";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Moon, Sun } from "lucide-react-native";
+import Selector from "./Selector";
+
 
 const CommonTop = () => {
 
@@ -13,6 +15,9 @@ const CommonTop = () => {
         }}
     >
 
+        {/*Language selector*/}
+        <Selector title="Language" />
+        
         {/*The button to change toggle the theme*/}
         <Button
             icon={mode === "light" ? Moon : Sun}
