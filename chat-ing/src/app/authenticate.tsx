@@ -48,7 +48,7 @@ export default function AuthenticateScreen() {
             }}>
 
             {/*Theme setting top component*/}
-            <CommonTop />
+            <CommonTop revertBtn={sentOtp} revertFunc={ () => setSendOtp(false) }/>
 
             {/*Main container of the screen, with phone number input and country code selection
             also the otp screen*/}
