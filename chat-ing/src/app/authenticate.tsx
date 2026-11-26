@@ -42,13 +42,13 @@ export default function AuthenticateScreen() {
     /*The full final phone number of the user to send otp onto*/
     const fullPhoneNumber = `+${callingCode}${ph}`;
     return (
-        <SafeAreaView className="flex-1"
+        <SafeAreaView className="flex-1 relative"
             style={{
                 backgroundColor: theme.background,
             }}>
 
             {/*Theme setting top component*/}
-            <CommonTop revertBtn={sentOtp} revertFunc={ () => setSendOtp(false) }/>
+            <CommonTop revertBtn={sentOtp} revertFunc={() => setSendOtp(false)} />
 
             {/*Main container of the screen, with phone number input and country code selection
             also the otp screen*/}
@@ -152,6 +152,28 @@ export default function AuthenticateScreen() {
                             onPress={() => setSendOtp(true)}
                         /></>}
             </View>
+            {/* Bottom decorative view */}
+            <View
+                className="absolute bottom-0 w-full rounded-t-full aspect-video p-5 pt-10 gap-10"
+                style={{
+                    backgroundColor: theme.primary,
+                }}
+            >
+                <Text className="w-full text-center text-lg font-bold"
+                    style={{
+                        color: theme.background
+                    }}>
+                    End-to-End Encrypted
+                </Text>
+
+                <Text className="w-full text-center text-md italic"
+                    style={{
+                        color: theme.surface
+                    }}>
+                    Powered by: Community
+                </Text>
+            </View>
+
         </SafeAreaView>
     );
 }
