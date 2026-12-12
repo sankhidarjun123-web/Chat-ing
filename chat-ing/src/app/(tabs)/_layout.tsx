@@ -75,7 +75,7 @@ export default function TabLayout() {
                         options={{
                             title: t('tabs.profile'),
                             tabBarIcon: ({ focused, size }) => (
-                                <Ionicons name="person-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
+                                <Ionicons name="person-outline" size={size} color={focused ? theme.activeNavigation : theme.textSecondary} />
                             ),
                         }}
                     />

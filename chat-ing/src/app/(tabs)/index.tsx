@@ -1,6 +1,7 @@
 import { Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../theme/ThemeProvider";
+import ChatInfo from "@/components/chat/ChatInfo";
 
 
 
@@ -60,25 +61,10 @@ export default function Chats() {
         <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20 }}
             showsVerticalScrollIndicator={false}>
             {chats.map((item) => (
-                <View key={item.id} className="flex-row items-center py-3 px-4">
-                    <Image
-                        source={{ uri: item.image }}
-                        className="h-14 w-14 rounded-full"
-                    />
-                    <View className="ml-3 flex-1 border-b pb-3" style={{ borderColor: theme.border }}>
-                        <View className="mb-1 flex-row items-center justify-between">
-                            <Text className="text-base font-semibold" style={{ color: theme.textPrimary }}>
-                                {item.name}
-                            </Text>
-                            <Text className="ml-2 text-xs" style={{ color: theme.textSecondary }}>
-                                {item.time}
-                            </Text>
-                        </View>
-                        <Text numberOfLines={1} className="text-sm" style={{ color: theme.textSecondary }}>
-                            {item.message}
-                        </Text>
-                    </View>
-                </View>))}
+                <View key={item.id}>
+                    <ChatInfo chat={item} />
+                </View>
+            ))}
         </ScrollView>
 
     </>
