@@ -12,7 +12,9 @@
         "get_otp": "Get OTP",
         "otp": "Enter OTP",
         "input_placeholderr_otp": "Enter 6 digit OTP send to your device",
-        "verify": "Verify"
+        "verify": "Verify",
+        "encrypted": "End-to-end encrypted",
+        "powered": "Powered by: Community"
     },
 
     "common": {

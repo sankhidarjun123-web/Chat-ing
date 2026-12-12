@@ -13,12 +13,14 @@ import { getExampleNumber, CountryCode as PhoneCountryCode } from "libphonenumbe
 import examples from "libphonenumber-js/mobile/examples";
 import { useTranslation } from "react-i18next";
 import CommonTop from "@/components/commons/CommonTop";
+import { useRouter } from "expo-router";
 
 
 export default function AuthenticateScreen() {
 
     const { t } = useTranslation();
     const { theme } = useTheme();
+    const router = useRouter();
 
     /* Common informations for the mobile number including the country code,
     the calling code, and also the phone number.*/
@@ -84,6 +86,7 @@ export default function AuthenticateScreen() {
 
                         <Button
                             title={t('auth.verify')}
+                            onPress={() => router.replace("/profile")}
                         />
 
                     </>
@@ -152,6 +155,8 @@ export default function AuthenticateScreen() {
                             onPress={() => setSendOtp(true)}
                         /></>}
             </View>
+
+
             {/* Bottom decorative view */}
             <View
                 className="absolute bottom-0 w-full rounded-t-full aspect-video p-5 pt-10 gap-10"
@@ -163,14 +168,14 @@ export default function AuthenticateScreen() {
                     style={{
                         color: theme.background
                     }}>
-                    End-to-End Encrypted
+                    {t('auth.encrypted')}
                 </Text>
 
                 <Text className="w-full text-center text-md italic"
                     style={{
                         color: theme.surface
                     }}>
-                    Powered by: Community
+                    {t('auth.powered')}
                 </Text>
             </View>
 

@@ -24,14 +24,13 @@ const Button = ({
             style={{ 
                 ...componentStyle,
                 backgroundColor: componentStyle.backgroundColor || `${theme.accent}`,
-                borderWidth: 3,
-                borderColor: `${theme.border}`,
                 width: componentStyle.width || "100%",
                 display: componentStyle.display || "flex",
                 alignItems: componentStyle.alignItems || "center",
-                justifyContent: componentStyle.justifyContent || "center"
+                justifyContent: componentStyle.justifyContent || "center",
+                flexDirection: componentStyle.flexDirection || "row"
             }}
-            className="p-5 bg-primary rounded-md">
+            className="p-3 bg-primary rounded-full shadow-xl">
 
             {Icon && <Icon color={textStyle.color || theme.textPrimary} />}
             <Text 

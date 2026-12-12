@@ -1,9 +1,9 @@
-import { TextInput, TextStyle, ViewStyle } from "react-native";
+import { TextInput, KeyboardAvoidingView, Platform, TextStyle, ViewStyle } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 
 
 const Input = (
-    { value, onChangeText, placeholder, secureTextEntry, keyboardType, componentStyle = {}, textStyle = {}, limit }:
+    { value, onChangeText, multiline = false, noOfLines = 1, placeholder, secureTextEntry, keyboardType, componentStyle = {}, textStyle = {}, limit }:
         {
             value?: string;
             onChangeText?: (text: string) => void;
@@ -13,6 +13,8 @@ const Input = (
             componentStyle?: ViewStyle;
             textStyle?: TextStyle;
             limit?: number;
+            multiline?: boolean;
+            noOfLines?: number;
         }
 ) => {
 
@@ -27,19 +29,22 @@ const Input = (
 
     return (
         <TextInput
-            className="w-full h-12 px-4 py-2 rounded-md"
+            className="w-full h-12 px-4 py-3 rounded-2xl shadow-lg"
             value={value}
             onChangeText={handleChangeText}
             placeholder={placeholder}
             placeholderTextColor={textStyle.color || theme.textPrimary}
             secureTextEntry={secureTextEntry}
             keyboardType={keyboardType}
+            multiline={multiline}
+            numberOfLines={noOfLines}
+            textAlignVertical="top"
             style={[{
                 ...componentStyle,
                 backgroundColor: componentStyle.backgroundColor || theme.inputBackground,
                 color: textStyle.color || theme.textPrimary,
-                borderColor: componentStyle.borderColor || theme.border,
-                borderWidth: componentStyle.borderWidth || 3,
+                borderColor: componentStyle.borderColor || theme.primary,
+                borderWidth: componentStyle.borderWidth || 1,
             }]}
             maxLength={limit}
         />
