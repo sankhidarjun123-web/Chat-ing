@@ -58,7 +58,7 @@ export default function Chats() {
     return (<>
 
         {/*All chats of the current user*/}
-        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20 }}
+        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20, backgroundColor: theme.surface }}
             showsVerticalScrollIndicator={false}>
             {chats.map((item) => (
                 <View key={item.id}>

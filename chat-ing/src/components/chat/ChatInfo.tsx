@@ -6,7 +6,7 @@ const ChatInfo = ({ chat }: { chat: any }) => {
     const { theme } = useTheme();
 
     return (
-        <Pressable className="flex-row items-center py-3 px-4">
+        <Pressable className="flex-row items-center py-3 px-4" style={{ backgroundColor: theme.surface }}>
             <Image
                 source={{ uri: chat.image }}
                 className="h-14 w-14 rounded-full"
