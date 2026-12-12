@@ -2,18 +2,18 @@
   "landing": {
     "title": "はじめましょう、",
     "app_name": "ChatIng",
-    "description": "言葉は人以上に雄弁に、多くを語る。",
+    "description": "言葉は人以上に雄弁に、深く語りかけます。",
     "get_started": "はじめる"
   },
   "auth": {
     "phone_no": "電話番号",
     "input_placeholder_ph": "電話番号を入力してください",
-    "get_otp": "OTPを取得",
-    "otp": "OTPを入力",
-    "input_placeholderr_otp": "デバイスに送信された6桁のOTPを入力してください",
-    "verify": "認証",
+    "get_otp": "認証コードを取得",
+    "otp": "認証コード",
+    "input_placeholderr_otp": "デバイスに送信された6桁の認証コードを入力してください",
+    "verify": "確認",
     "encrypted": "エンドツーエンドで暗号化されています",
-    "powered": "提供: Community"
+    "powered": "Powered by: Community"
   },
   "common": {
     "language": "言語"
@@ -43,6 +43,12 @@
     "display_name": "表示名",
     "display_name_placeholder": "50文字以内で名前を入力してください",
     "description": "自己紹介",
-    "description_placeholder": "自己紹介を簡単に入力してください"
+    "description_placeholder": "簡単な自己紹介を入力してください"
+  },
+  "tabs": {
+    "chats": "チャット",
+    "calls": "通話",
+    "activity": "アクティビティ",
+    "profile": "プロフィール"
   }
 }

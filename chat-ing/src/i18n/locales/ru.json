@@ -1,19 +1,19 @@
 {
   "landing": {
-    "title": "Давайте пообщаемся в ",
+    "title": "Давайте сделаем ",
     "app_name": "ChatIng",
-    "description": "Слова говорят громче людей и значат больше.",
+    "description": "Слова говорят громче людей и выражают больше.",
     "get_started": "Начать"
   },
   "auth": {
     "phone_no": "Номер телефона",
-    "input_placeholder_ph": "Введите ваш номер телефона",
+    "input_placeholder_ph": "Введите номер телефона",
     "get_otp": "Получить код",
     "otp": "Введите код",
     "input_placeholderr_otp": "Введите 6-значный код, отправленный на ваше устройство",
     "verify": "Подтвердить",
     "encrypted": "Сквозное шифрование",
-    "powered": "При поддержке: Community"
+    "powered": "Работает на базе: Community"
   },
   "common": {
     "language": "Язык"
@@ -40,9 +40,15 @@
       "Ноябрь",
       "Декабрь"
     ],
-    "display_name": "Имя",
-    "display_name_placeholder": "Введите имя (не более 50 символов)",
-    "description": "О себе",
-    "description_placeholder": "Напишите краткую информацию о себе"
+    "display_name": "Отображаемое имя",
+    "display_name_placeholder": "Введите имя, не более 50 символов",
+    "description": "Описание",
+    "description_placeholder": "Напишите краткое описание о себе"
+  },
+  "tabs": {
+    "chats": "Чаты",
+    "calls": "Звонки",
+    "activity": "Действия",
+    "profile": "Профиль"
   }
 }

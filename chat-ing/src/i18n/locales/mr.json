@@ -10,10 +10,10 @@
     "input_placeholder_ph": "तुमचा मोबाईल नंबर प्रविष्ट करा",
     "get_otp": "OTP मिळवा",
     "otp": "OTP प्रविष्ट करा",
-    "input_placeholderr_otp": "तुमच्या डिव्हाइसवर पाठवलेला ६ अंकी OTP प्रविष्ट करा",
+    "input_placeholderr_otp": "तुमच्या डिव्हाइसवर आलेला ६ अंकी OTP प्रविष्ट करा",
     "verify": "तपासा",
-    "encrypted": "एन्ड-टू-एन्ड एनक्रिप्टेड",
-    "powered": "द्वारा समर्थित: Community"
+    "encrypted": "एंड-टू-एंड एनक्रिप्टेड",
+    "powered": "सौजन्य: कम्युनिटी"
   },
   "common": {
     "language": "भाषा"
@@ -21,8 +21,8 @@
   "profile": {
     "edit_title": "प्रोफाइल संपादित करा",
     "save": "सेव्ह करा",
-    "remove_profile_image": "प्रोफाइल इमेज काढा",
-    "date_of_birth": "जन्म तारीख",
+    "remove_profile_image": "प्रोफाइल फोटो काढा",
+    "date_of_birth": "जन्मतारीख",
     "day": "दिवस",
     "month": "महिना",
     "year": "वर्ष",
@@ -40,9 +40,15 @@
       "नोव्हेंबर",
       "डिसेंबर"
     ],
-    "display_name": "डिस्प्ले नाव",
+    "display_name": "प्रदर्शित नाव",
     "display_name_placeholder": "जास्तीत जास्त ५० अक्षरांचे नाव प्रविष्ट करा",
     "description": "वर्णन",
-    "description_placeholder": "स्वताबद्दल थोडे वर्णन लिहा"
+    "description_placeholder": "तुमच्याबद्दल संक्षिप्त माहिती लिहा"
+  },
+  "tabs": {
+    "chats": "चॅट्स",
+    "calls": "कॉल्स",
+    "activity": "अ‍ॅक्टिव्हिटी",
+    "profile": "प्रोफाइल"
   }
 }

@@ -1,26 +1,26 @@
 {
   "landing": {
-    "title": "ਚੱਲੋ ਕਰੀਏ ",
+    "title": "ਚਲੋ ਕਰੀਏ ",
     "app_name": "ChatIng",
-    "description": "ਸ਼ਬਦ ਲੋਕਾਂ ਨਾਲੋਂ ਵੱਧ ਉੱਚੇ ਬੋਲਦੇ ਹਨ, ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ ਕਹਿੰਦੇ ਹਨ।",
+    "description": "ਸ਼ਬਦ ਇਨਸਾਨਾਂ ਨਾਲੋਂ ਵੱਧ ਬੋਲਦੇ ਹਨ ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ ਆਖਦੇ ਹਨ।",
     "get_started": "ਸ਼ੁਰੂ ਕਰੋ"
   },
   "auth": {
     "phone_no": "ਫ਼ੋਨ ਨੰਬਰ",
-    "input_placeholder_ph": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "input_placeholder_ph": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਦਾਖل ਕਰੋ",
     "get_otp": "OTP ਪ੍ਰਾਪਤ ਕਰੋ",
-    "otp": "OTP ਦਰਜ ਕਰੋ",
-    "input_placeholderr_otp": "ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਭੇਜਿਆ 6 ਅੰਕਾਂ ਦਾ OTP ਦਰਜ ਕਰੋ",
+    "otp": "OTP ਦਾਖਲ ਕਰੋ",
+    "input_placeholderr_otp": "ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਭੇਜਿਆ 6 ਅੰਕਾਂ ਦਾ OTP ਦਾਖਲ ਕਰੋ",
     "verify": "ਤਸਦੀਕ ਕਰੋ",
     "encrypted": "ਐਂਡ-ਟੂ-ਐਂਡ ਐਨਕ੍ਰਿਪਟਡ",
-    "powered": "ਦ્વાਰਾ ਸੰਚਾਲਿਤ: Community"
+    "powered": "ਸਹਿਯੋਗੀ: ਕਮਿਊਨਿਟੀ"
   },
   "common": {
     "language": "ਭਾਸ਼ਾ"
   },
   "profile": {
     "edit_title": "ਪ੍ਰੋਫਾਈਲ ਸੋਧੋ",
-    "save": "ਸੰਭਾਲੋ",
+    "save": "ਸੇਵ ਕਰੋ",
     "remove_profile_image": "ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ ਹਟਾਓ",
     "date_of_birth": "ਜਨਮ ਮਿਤੀ",
     "day": "ਦਿਨ",
@@ -41,8 +41,14 @@
       "ਦਸੰਬਰ"
     ],
     "display_name": "ਡਿਸਪਲੇ ਨਾਮ",
-    "display_name_placeholder": "ਵੱਧ ਤੋਂ ਵੱਧ 50 ਅੱਖਰਾਂ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ",
+    "display_name_placeholder": "ਵੱਧ ਤੋਂ ਵੱਧ 50 ਅੱਖਰਾਂ ਦਾ ਨਾਮ ਦਾਖਲ ਕਰੋ",
     "description": "ਵੇਰਵਾ",
     "description_placeholder": "ਆਪਣੇ ਬਾਰੇ ਇੱਕ ਸੰਖੇਪ ਵੇਰਵਾ ਲਿਖੋ"
+  },
+  "tabs": {
+    "chats": "ਚੈਟਸ",
+    "calls": "ਕਾਲਸ",
+    "activity": "ਗਤੀਵਿਧੀਆਂ",
+    "profile": "ਪ੍ਰੋਫਾਈਲ"
   }
 }

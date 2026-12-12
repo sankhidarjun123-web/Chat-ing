@@ -2,11 +2,12 @@ import { Tabs } from "expo-router";
 import { useTheme } from "../../theme/ThemeProvider";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
+import { useTranslation } from "react-i18next";
 
 export default function TabLayout() {
 
     const { theme } = useTheme();
+    const { t } = useTranslation();
     const insets = useSafeAreaInsets();
 
     return (
@@ -24,7 +25,6 @@ export default function TabLayout() {
                     justifyContent: "center",
                     gap: 5,
                     backgroundColor: theme.background,
-                    borderTopWidth: 1,
                     borderTopColor: theme.border,
                     height: 60 + insets.bottom,
                     paddingBottom: insets.bottom + 5,
@@ -34,9 +34,9 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: "Chats",
-                    tabBarIcon: ({ size }) => (
-                        <Ionicons name="chatbubble-outline" size={size} color={theme.accent} />
+                    title: t('tabs.chats'),
+                    tabBarIcon: ({ focused, size }) => (
+                        <Ionicons name="chatbubble-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
                     ),
                 }}
             />
@@ -45,9 +45,9 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="calls"
                 options={{
-                    title: "Calls",
-                    tabBarIcon: ({ size }) => (
-                        <Ionicons name="call-outline" size={size} color={theme.accent} />
+                    title: t('tabs.calls'),
+                    tabBarIcon: ({ focused, size }) => (
+                        <Ionicons name="call-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
                     ),
                 }}
             />
@@ -56,9 +56,9 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="activities"
                 options={{
-                    title: "Activities",
-                    tabBarIcon: ({ size }) => (
-                        <Ionicons name="notifications-outline" size={size} color={theme.accent} />
+                    title: t('tabs.activity'),
+                    tabBarIcon: ({ focused, size }) => (
+                        <Ionicons name="notifications-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
                     ),
                 }}
             />
@@ -67,9 +67,9 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="profile"
                 options={{
-                    title: "Profile",
-                    tabBarIcon: ({ size }) => (
-                        <Ionicons name="person-outline" size={size} color={theme.accent} />
+                    title: t('tabs.profile'),
+                    tabBarIcon: ({ focused, size }) => (
+                        <Ionicons name="person-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
                     ),
                 }}
             />

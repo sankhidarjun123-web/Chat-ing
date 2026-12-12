@@ -2,7 +2,7 @@
   "landing": {
     "title": "시작해 볼까요, ",
     "app_name": "ChatIng",
-    "description": "말은 사람보다 더 큰 소리를 내며, 더 많은 것을 전합니다.",
+    "description": "말은 사람보다 더 크게 외치며, 더 많은 것을 전합니다.",
     "get_started": "시작하기"
   },
   "auth": {
@@ -25,7 +25,7 @@
     "date_of_birth": "생년월일",
     "day": "일",
     "month": "월",
-    "year": "년",
+    "year": "연도",
     "months": [
       "1월",
       "2월",
@@ -40,9 +40,15 @@
       "11월",
       "12월"
     ],
-    "display_name": "닉네임",
-    "display_name_placeholder": "최대 50자까지 입력 가능합니다",
+    "display_name": "표시 이름",
+    "display_name_placeholder": "최대 50자까지 이름을 입력하세요",
     "description": "소개",
-    "description_placeholder": "자신을 간단하게 소개해 주세요"
+    "description_placeholder": "자신에 대한 간단한 소개를 작성하세요"
+  },
+  "tabs": {
+    "chats": "채팅",
+    "calls": "통화",
+    "activity": "활동",
+    "profile": "프로필"
   }
 }

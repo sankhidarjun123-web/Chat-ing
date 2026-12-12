@@ -1,16 +1,16 @@
 {
   "landing": {
-    "title": "চলুন শুরু করি ",
+    "title": "চলুন শুরু করা যাক ",
     "app_name": "ChatIng",
-    "description": "শব্দ মানুষের চেয়ে জোরে কথা বলে এবং আরও অনেক কিছু প্রকাশ করে।",
+    "description": "শব্দ মানুষের চেয়ে বেশি কথা বলে, এবং অনেক কিছু প্রকাশ করে।",
     "get_started": "শুরু করুন"
   },
   "auth": {
     "phone_no": "ফোন নম্বর",
     "input_placeholder_ph": "আপনার ফোন নম্বর লিখুন",
-    "get_otp": "ওটিপি পান",
-    "otp": "ওটিপি লিখুন",
-    "input_placeholderr_otp": "আপনার ডিভাইসে পাঠানো ৬ সংখ্যার ওটিপি লিখুন",
+    "get_otp": "OTP নিন",
+    "otp": "OTP লিখুন",
+    "input_placeholderr_otp": "আপনার ডিভাইসে পাঠানো ৬ ডিজিটের OTP লিখুন",
     "verify": "যাচাই করুন",
     "encrypted": "এন্ড-টু-এন্ড এনক্রিপ্ট করা",
     "powered": "পরিচালনায়: Community"
@@ -40,9 +40,15 @@
       "নভেম্বর",
       "ডিসেম্বর"
     ],
-    "display_name": "প্রদর্শন নাম",
+    "display_name": "প্রদর্শিত নাম",
     "display_name_placeholder": "সর্বোচ্চ ৫০ অক্ষরের একটি নাম লিখুন",
     "description": "বিবরণ",
     "description_placeholder": "নিজের সম্পর্কে একটি সংক্ষিপ্ত বিবরণ লিখুন"
+  },
+  "tabs": {
+    "chats": "চ্যাট",
+    "calls": "কল",
+    "activity": "কার্যক্রম",
+    "profile": "প্রোফাইল"
   }
 }

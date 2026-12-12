@@ -2,18 +2,18 @@
   "landing": {
     "title": "لنقم بـ ",
     "app_name": "ChatIng",
-    "description": "الكلمات تعبر أكثر من الأشخاص وتكشف الكثير.",
-    "get_started": "ابدأ الان"
+    "description": "الكلمات تعبر بصوت أعلى من الأشخاص وتقول المزيد.",
+    "get_started": "ابدأ الآن"
   },
   "auth": {
     "phone_no": "رقم الهاتف",
     "input_placeholder_ph": "أدخل رقم هاتفك",
-    "get_otp": "احصل على رمز التحقق",
+    "get_otp": "الحصول على رمز التحقق",
     "otp": "أدخل رمز التحقق",
     "input_placeholderr_otp": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى جهازك",
     "verify": "تحقق",
     "encrypted": "مشفر من البداية إلى النهاية",
-    "powered": "مشغل بواسطة: المجتمع"
+    "powered": "مدعوم بواسطة: Community"
   },
   "common": {
     "language": "اللغة"
@@ -40,9 +40,15 @@
       "نوفمبر",
       "ديسمبر"
     ],
-    "display_name": "اسم العرض",
-    "display_name_placeholder": "أدخل اسماً بحد أقصى 50 حرفاً",
+    "display_name": "الاسم المعروض",
+    "display_name_placeholder": "أدخل اسمًا بحد أقصى 50 حرفًا",
     "description": "الوصف",
     "description_placeholder": "اكتب وصفاً موجزاً عن نفسك"
+  },
+  "tabs": {
+    "chats": "المحادثات",
+    "calls": "المكالمات",
+    "activity": "الأنشطة",
+    "profile": "الملف الشخصي"
   }
 }

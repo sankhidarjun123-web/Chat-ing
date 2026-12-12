@@ -1,6 +1,6 @@
 {
   "landing": {
-    "title": "آئیے شروع کریں ",
+    "title": "آઈએ مل کر کریں",
     "app_name": "ChatIng",
     "description": "الفاظ انسانوں سے زیادہ بولتے ہیں اور بہت کچھ کہتے ہیں۔",
     "get_started": "شروع کریں"
@@ -8,18 +8,18 @@
   "auth": {
     "phone_no": "فون نمبر",
     "input_placeholder_ph": "اپنا فون نمبر درج کریں",
-    "get_otp": "او ٹی پی (OTP) حاصل کریں",
-    "otp": "او ٹی پی (OTP) درج کریں",
-    "input_placeholderr_otp": "اپنے آلے پر موصول ہونے والا 6 ہندسوں کا او ٹی پی (OTP) درج کریں",
+    "get_otp": "او ٹی پی حاصل کریں",
+    "otp": "او ٹی پی درج کریں",
+    "input_placeholderr_otp": "اپنے آلے پر موصول ہونے والا 6 ہندسوں کا او ٹی پی درج کریں",
     "verify": "تصدیق کریں",
     "encrypted": "اینڈ ٹو اینڈ انکرپٹڈ",
-    "powered": "پیش کردہ بذریعہ: Community"
+    "powered": "بشکریہ: کمیউনিটি"
   },
   "common": {
     "language": "زبان"
   },
   "profile": {
-    "edit_title": "پروفائل میں ترمیم",
+    "edit_title": "پروفائل میں ردوبدل",
     "save": "محفوظ کریں",
     "remove_profile_image": "پروفائل تصویر ہٹائیں",
     "date_of_birth": "تاریخ پیدائش",
@@ -40,9 +40,15 @@
       "نومبر",
       "دسمبر"
     ],
-    "display_name": "ظہوری نام",
+    "display_name": "ظاہری نام",
     "display_name_placeholder": "زیادہ سے زیادہ 50 حروف کا نام درج کریں",
     "description": "تفصیل",
     "description_placeholder": "اپنے بارے میں ایک مختصر تفصیل لکھیں"
+  },
+  "tabs": {
+    "chats": "چیٹس",
+    "calls": "کالز",
+    "activity": "سرگرمیاں",
+    "profile": "پروفائل"
   }
 }

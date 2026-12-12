@@ -1,8 +1,8 @@
 {
   "landing": {
-    "title": "आइए शुरू करें ",
+    "title": "चलो शुरू करें ",
     "app_name": "ChatIng",
-    "description": "शब्द इंसानों से ज्यादा बोलते हैं और बहुत कुछ कहते हैं।",
+    "description": "शब्द इंसानों से ज़्यादा बोलते हैं और बहुत कुछ कहते हैं।",
     "get_started": "शुरू करें"
   },
   "auth": {
@@ -10,7 +10,7 @@
     "input_placeholder_ph": "अपना फ़ोन नंबर दर्ज करें",
     "get_otp": "OTP प्राप्त करें",
     "otp": "OTP दर्ज करें",
-    "input_placeholderr_otp": "अपने डिवाइस पर भेजा गया 6 अंकों का OTP दर्ज करें",
+    "input_placeholderr_otp": "आपके डिवाइस पर भेजा गया 6 अंकों का OTP दर्ज करें",
     "verify": "सत्यापित करें",
     "encrypted": "एंड-टू-एंड एन्क्रिप्टेड",
     "powered": "द्वारा संचालित: Community"
@@ -21,14 +21,14 @@
   "profile": {
     "edit_title": "प्रोफ़ाइल संपादित करें",
     "save": "सहेजें",
-    "remove_profile_image": "प्रोफ़ाइल इमेज हटाएं",
+    "remove_profile_image": "प्रोफ़ाइल फ़ोटो हटाएं",
     "date_of_birth": "जन्म तिथि",
     "day": "दिन",
     "month": "महीना",
     "year": "वर्ष",
     "months": [
       "जनवरी",
-      "फरवरी",
+      "फ़रवरी",
       "मार्च",
       "अप्रैल",
       "मई",
@@ -40,9 +40,15 @@
       "नवंबर",
       "दिसंबर"
     ],
-    "display_name": "प्रदर्शन नाम",
+    "display_name": "प्रदर्शित नाम",
     "display_name_placeholder": "अधिकतम 50 वर्णों का नाम दर्ज करें",
     "description": "विवरण",
     "description_placeholder": "अपने बारे में एक संक्षिप्त विवरण लिखें"
+  },
+  "tabs": {
+    "chats": "चैट",
+    "calls": "कॉल",
+    "activity": "गतिविधियाँ",
+    "profile": "प्रोफ़ाइल"
   }
 }

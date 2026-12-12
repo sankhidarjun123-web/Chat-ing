@@ -2,7 +2,7 @@
   "landing": {
     "title": "Los geht's mit ",
     "app_name": "ChatIng",
-    "description": "Worte sprechen lauter als Menschen und sagen mehr aus.",
+    "description": "Worte sagen mehr als Menschen und sprechen für sich.",
     "get_started": "Loslegen"
   },
   "auth": {
@@ -10,7 +10,7 @@
     "input_placeholder_ph": "Gib deine Telefonnummer ein",
     "get_otp": "OTP anfordern",
     "otp": "OTP eingeben",
-    "input_placeholderr_otp": "Gib das an dein Gerät gesendete 6-stellige OTP ein",
+    "input_placeholderr_otp": "Gib den 6-stelligen OTP-Code ein, der an dein Gerät gesendet wurde",
     "verify": "Bestätigen",
     "encrypted": "Ende-zu-Ende-verschlüsselt",
     "powered": "Präsentiert von: Community"
@@ -41,8 +41,14 @@
       "Dezember"
     ],
     "display_name": "Anzeigename",
-    "display_name_placeholder": "Gib einen Namen mit max. 50 Zeichen ein",
+    "display_name_placeholder": "Gib einen Namen ein (max. 50 Zeichen)",
     "description": "Beschreibung",
     "description_placeholder": "Schreibe eine kurze Beschreibung über dich"
+  },
+  "tabs": {
+    "chats": "Chats",
+    "calls": "Anrufe",
+    "activity": "Aktivitäten",
+    "profile": "Profil"
   }
 }

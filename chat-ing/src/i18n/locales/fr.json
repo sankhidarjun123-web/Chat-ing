@@ -12,7 +12,7 @@
     "otp": "Entrer le code OTP",
     "input_placeholderr_otp": "Entrez le code OTP à 6 chiffres envoyé sur votre appareil",
     "verify": "Vérifier",
-    "encrypted": "Chiffré de bout en bout",
+    "encrypted": "Chiffrement de bout en bout",
     "powered": "Propulsé par : Community"
   },
   "common": {
@@ -44,5 +44,11 @@
     "display_name_placeholder": "Entrez un nom de 50 caractères maximum",
     "description": "Description",
     "description_placeholder": "Écrivez une brève description de vous-même"
+  },
+  "tabs": {
+    "chats": "Discussions",
+    "calls": "Appels",
+    "activity": "Activités",
+    "profile": "Profil"
   }
 }

@@ -14,11 +14,17 @@ import Selector from "@/components/commons/Selector";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 
+
+
 export default function ProfileScreen() {
 
     const { theme } = useTheme();
     const { t } = useTranslation();
     const router = useRouter();
+
+
+    /*Profile Informations for a user, includes it's display name, date of birth, and a short description
+    and of course profile-image*/
     const [profileInfo, setProfileInfo] = useState<User>({
         display_name: "",
         profile_image: null,
@@ -26,17 +32,21 @@ export default function ProfileScreen() {
         description: ""
     });
 
-
+    /*Useful date of birth state which would be useful for giving full date of birth
+    */
     const [dob, setDob] = useState({
         day: "",
         month: "",
         year: ""
     });
 
+    /*Array of months*/
     const months = t("profile.months", { returnObjects: true }) as string[];
+
 
     const currentYear = new Date().getFullYear();
 
+    /*Array of years*/
     const years = Array.from(
         { length: 100 },
         (_, i) => String(currentYear - i)
@@ -50,12 +60,14 @@ export default function ProfileScreen() {
         ).getDate()
         : 31;
 
+    /*Array of days in the selected month*/
     const days = Array.from(
         { length: daysInMonth },
         (_, i) => String(i + 1)
     );
 
-
+    /*Function to return the full date of birth after the selection
+    in updated dob format (YYYY-MM-DD)*/
     const updateDOB = (
         day: string,
         month: string,
@@ -77,6 +89,8 @@ export default function ProfileScreen() {
         }
     };
 
+    /*Function to pick a profile image from the device's gallery or camera
+    and set it to the profileInfo state*/
     const pickProfileImage = async () => {
 
         const image = await pickImage();
@@ -112,7 +126,7 @@ export default function ProfileScreen() {
                 {t("profile.edit_title")}
             </Text>
 
-            <Button onPress={() => router.replace("/(tabs)") } title={t("profile.save")}
+            <Button onPress={() => router.replace("/(tabs)")} title={t("profile.save")}
                 componentStyle={{
                     width: "auto"
                 }}

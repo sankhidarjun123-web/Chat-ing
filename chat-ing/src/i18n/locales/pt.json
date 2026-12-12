@@ -6,14 +6,14 @@
     "get_started": "Começar"
   },
   "auth": {
-    "phone_no": "Número de telefone",
+    "phone_no": "Número de Telefone",
     "input_placeholder_ph": "Digite seu número de telefone",
     "get_otp": "Obter OTP",
     "otp": "Digite o OTP",
     "input_placeholderr_otp": "Digite o OTP de 6 dígitos enviado para o seu dispositivo",
     "verify": "Verificar",
     "encrypted": "Criptografado de ponta a ponta",
-    "powered": "Desenvolvido por: Community"
+    "powered": "Desenvolvido por: Comunidade"
   },
   "common": {
     "language": "Idioma"
@@ -21,7 +21,7 @@
   "profile": {
     "edit_title": "Editar Perfil",
     "save": "Salvar",
-    "remove_profile_image": "remover foto do perfil",
+    "remove_profile_image": "remover imagem de perfil",
     "date_of_birth": "Data de Nascimento",
     "day": "Dia",
     "month": "Mês",
@@ -44,5 +44,11 @@
     "display_name_placeholder": "Digite um nome de no máximo 50 caracteres",
     "description": "Descrição",
     "description_placeholder": "Escreva uma breve descrição sobre você"
+  },
+  "tabs": {
+    "chats": "Conversas",
+    "calls": "Chamadas",
+    "activity": "Atividades",
+    "profile": "Perfil"
   }
 }

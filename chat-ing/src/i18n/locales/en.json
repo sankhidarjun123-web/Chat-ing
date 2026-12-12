@@ -38,5 +38,12 @@
         "display_name_placeholder": "Enter a name max 50 characters",
         "description": "Description",
         "description_placeholder": "Write a brief description about yourself"
+    },
+
+    "tabs": {
+        "chats": "Chats",
+        "calls": "Calls",
+        "activity": "Activities",
+        "profile": "Profile"
     }
 }
