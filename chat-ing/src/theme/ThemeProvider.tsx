@@ -1,45 +1,49 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+
+
 const colors = {
     light: {
-        background: "#F8F5FC",
+        background: "#F1F2F2",
         surface: "#FFFFFF",
-        surfaceSecondary: "#F0E5FA",
-        primary: "#934CC5",
-        primaryHover: "#7D3EAD",
-        accent: "#E77EB8",
-        textPrimary: "#332044",
-        textSecondary: "#897B93",
-        border: "#E8DDEE",
-        messageSent: "#EBD8F8",
+        surfaceSecondary: "#E3E5E6",
+        primary: "#927044",
+        primaryHover: "#785B36",
+        accent: "#B08D57",
+        textPrimary: "#292D30",
+        textSecondary: "#73797D",
+        border: "#D1D4D6",
+        messageSent: "#D9DADB",
         messageReceived: "#FFFFFF",
-        inputBackground: "#F0E5FA",
-        activeNavigation: "#934CC5",
-        success: "#45A982",
-        error: "#DE647B",
-        notification: "#E77EB8",
+        inputBackground: "#E6E8E9",
+        activeNavigation: "#927044",
+        success: "#648C72",
+        error: "#B9655D",
+        notification: "#B08D57",
     },
 
     dark: {
-        background: "#17121F",
-        surface: "#241B2D",
-        surfaceSecondary: "#30233C",
-        primary: "#C58AE8",
-        primaryHover: "#D49CF0",
-        accent: "#EF91C5",
-        textPrimary: "#F8F0FF",
-        textSecondary: "#B3A5BC",
-        border: "#392C43",
-        messageSent: "#57366F",
-        messageReceived: "#30263A",
-        inputBackground: "#292033",
-        activeNavigation: "#D28BEF",
-        success: "#63C69B",
-        error: "#F08094",
-        notification: "#EF91C5",
+        background: "#17191B",
+        surface: "#222629",
+        surfaceSecondary: "#303538",
+        primary: "#B08D57",
+        primaryHover: "#C3A16D",
+        accent: "#C2A06B",
+        textPrimary: "#E8E9E9",
+        textSecondary: "#AEB4B7",
+        border: "#41474A",
+        messageSent: "#49443A",
+        messageReceived: "#303538",
+        inputBackground: "#292E31",
+        activeNavigation: "#C2A06B",
+        success: "#79AC8A",
+        error: "#D77E74",
+        notification: "#C2A06B",
     },
 };
+
+
 
 /* Theme context return type */
 type Theme = "light" | "dark";
