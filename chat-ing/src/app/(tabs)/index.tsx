@@ -54,14 +54,13 @@ const chats = names.map((name, index) => ({
 export default function Chats() {
     const { theme } = useTheme();
 
-    return (
-        <SafeAreaView edges={["top", "left", "right"]} 
-        className="flex-1" style={{ backgroundColor: theme.background }}>
+    return (<>
 
-            {/*All chats of the current user*/}
-            <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20 }}
-                showsVerticalScrollIndicator={false}>
-                {chats.map((item) => (<View key={item.id} className="flex-row items-center py-3 px-4">
+        {/*All chats of the current user*/}
+        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20 }}
+            showsVerticalScrollIndicator={false}>
+            {chats.map((item) => (
+                <View key={item.id} className="flex-row items-center py-3 px-4">
                     <Image
                         source={{ uri: item.image }}
                         className="h-14 w-14 rounded-full"
@@ -80,8 +79,8 @@ export default function Chats() {
                         </Text>
                     </View>
                 </View>))}
-            </ScrollView>
-            
-        </SafeAreaView>
+        </ScrollView>
+
+    </>
     );
 }
