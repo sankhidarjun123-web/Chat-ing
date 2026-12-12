@@ -103,6 +103,13 @@ export default function ProfileScreen() {
         }
     }
 
+    /*Function to leave the current page and directly go to the
+    chat interface tabs, or if you are updating the profile, to leave the current page*/
+    const handleSkip = () => {
+
+        router.replace("/(tabs)");
+    }
+
     return <SafeAreaView className="flex-1"
         style={{
             backgroundColor: theme.background,
@@ -112,7 +119,7 @@ export default function ProfileScreen() {
 
         <View className="justify-between flex-row items-center w-full py-3 px-5">
 
-            <Button icon={ArrowBigLeft}
+            <Button onPress={handleSkip} icon={ArrowBigLeft}
                 componentStyle={{
                     width: "auto"
                 }}

@@ -31,7 +31,7 @@ const CommonTop = ({ revertBtn = false, langThemSet = true, revertFunc = () => {
     }));
     const { theme, mode, toggleTheme } = useTheme();
 
-    return <View className={`w-full pt-5 pr-5 flex flex-row items-center ${revertBtn ? "justify-between" : "justify-end"} gap-5`}
+    return <View className={`w-full pt-5 px-5 flex flex-row items-center ${revertBtn ? "justify-between" : "justify-end"} gap-5`}
         style={{
             backgroundColor: theme.background
         }}

@@ -1,7 +1,7 @@
-import { Text, View, Image } from "react-native";
+import { Text, View, Image, TextInput } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "@/theme/ThemeProvider";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Input from "@/components/commons/Input";
 import Button from "@/components/commons/Button";
 import CountryPicker, {
@@ -29,8 +29,32 @@ export default function AuthenticateScreen() {
     const [ph, setPh] = useState("");
 
     /* OTP related informations */
-    const [otp, setOtp] = useState<string>("");
+    const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
+    const otpInputRefs = useRef<any[]>([]);
     const [sentOtp, setSendOtp] = useState(false);
+    const handleOtpChange = (text: string, index: number) => {
+        const digit = text.replace(/\D/g, "").slice(-1);
+
+        const updatedOtp = [...otp];
+        updatedOtp[index] = digit;
+
+        setOtp(updatedOtp);
+
+        // Move to next input
+        if (digit && index < 5) {
+            otpInputRefs.current[index + 1]?.focus();
+        }
+    };
+    const handleOtpKeyPress = (index: number, key: string) => {
+        if (key === "Backspace" && index > 0) {
+            const updatedOtp = [...otp];
+
+            updatedOtp[index - 1] = "";
+            setOtp(updatedOtp);
+
+            otpInputRefs.current[index - 1]?.focus();
+        }
+    };
 
     const onSelect = (country: Country) => {
         setCountryCode(country.cca2);
@@ -73,16 +97,32 @@ export default function AuthenticateScreen() {
                             {t('auth.otp')}
                         </Text>
 
+                        <Text className="text-md p-2 text-start w-full"
+                            style={{
+                                color: theme.textSecondary
+                            }}>
+                            {t('auth.input_placeholderr_otp')}
+                        </Text>
                         {/*OTP Input*/}
-                        <Input value={otp}
-                            onChangeText={(text) => setOtp(text)}
-                            placeholder={t('auth.input_placeholderr_otp')}
-                            keyboardType="numeric"
-                            limit={6}
-                            textStyle={{
-                                textAlign: "center"
-                            }}
-                        />
+                        <View className="flex flex-row gap-2 items-center justify-center">
+                            {Array.from({ length: 6 }, (_, index) => (<Input ref={(ref) => {
+                                otpInputRefs.current[index] = ref;
+                            }} key={index} value={otp[index]}
+                                onChangeText={(text) => handleOtpChange(text, index)}
+                                onKeyPress={(e) =>
+                                    handleOtpKeyPress(index, e.nativeEvent.key)
+                                }
+                                keyboardType="numeric"
+                                limit={1}
+                                textStyle={{
+                                    textAlign: "center"
+                                }}
+                                componentStyle={{
+                                    width: "auto",
+                                    aspectRatio: "1/1"
+                                }}
+                            />))}
+                        </View>
 
                         <Button
                             title={t('auth.verify')}
