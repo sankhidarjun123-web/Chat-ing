@@ -5,10 +5,13 @@ import { useState } from "react";
 import { Search, Camera, EllipsisVertical } from "lucide-react-native";
 import { useRouter } from "expo-router";
 import * as ImagePicker from 'expo-image-picker';
+import { useTranslation } from "react-i18next";
+
 
 const TopSearch = () => {
 
     const router = useRouter();
+    const { t } = useTranslation();
     const { theme } = useTheme();
     const [searchQuery, setSearchQuery] = useState("");
 
@@ -63,7 +66,7 @@ const TopSearch = () => {
                 <Search color={theme.textSecondary} size={20} />
             </View>
 
-            <Input placeholder="Search for a chat..."
+            <Input placeholder={t('tabs.search')}
                 onChangeText={setSearchQuery}
                 value={searchQuery}
                 componentStyle={{

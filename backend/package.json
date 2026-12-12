@@ -1,0 +1,25 @@
+{
+  "name": "chat-ing",
+  "version": "1.0.0",
+  "description": "This is for the backend of the chating application.",
+  "license": "ISC",
+  "author": "Arjun Sankhi",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/mongoose": "^5.11.96",
+    "@types/node": "^26.6.12",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4",
+    "typescript": "^7.0.2"
+  }
+}
