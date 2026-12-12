@@ -2,18 +2,47 @@
   "landing": {
     "title": "Faisons ",
     "app_name": "ChatIng",
-    "description": "Les mots en disent plus que les gens, et expriment davantage.",
+    "description": "Les mots parlent plus fort que les gens et en disent plus.",
     "get_started": "Commencer"
   },
   "auth": {
     "phone_no": "Numéro de téléphone",
     "input_placeholder_ph": "Entrez votre numéro de téléphone",
     "get_otp": "Obtenir le code OTP",
-    "otp": "Entrez le code OTP",
+    "otp": "Entrer le code OTP",
     "input_placeholderr_otp": "Entrez le code OTP à 6 chiffres envoyé sur votre appareil",
-    "verify": "Vérifier"
+    "verify": "Vérifier",
+    "encrypted": "Chiffré de bout en bout",
+    "powered": "Propulsé par : Community"
   },
   "common": {
     "language": "Langue"
+  },
+  "profile": {
+    "edit_title": "Modifier le profil",
+    "save": "Enregistrer",
+    "remove_profile_image": "supprimer l'image de profil",
+    "date_of_birth": "Date de naissance",
+    "day": "Jour",
+    "month": "Mois",
+    "year": "Année",
+    "months": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ],
+    "display_name": "Nom d'affichage",
+    "display_name_placeholder": "Entrez un nom de 50 caractères maximum",
+    "description": "Description",
+    "description_placeholder": "Écrivez une brève description de vous-même"
   }
 }

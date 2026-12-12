@@ -2,7 +2,7 @@
   "landing": {
     "title": "시작해 볼까요, ",
     "app_name": "ChatIng",
-    "description": "말보다 강력한 텍스트로 더 많은 이야기를 나누세요.",
+    "description": "말은 사람보다 더 큰 소리를 내며, 더 많은 것을 전합니다.",
     "get_started": "시작하기"
   },
   "auth": {
@@ -11,9 +11,38 @@
     "get_otp": "인증번호 받기",
     "otp": "인증번호",
     "input_placeholderr_otp": "기기로 전송된 6자리 인증번호를 입력하세요",
-    "verify": "확인"
+    "verify": "확인",
+    "encrypted": "종단간 암호화 적용",
+    "powered": "제공: Community"
   },
   "common": {
     "language": "언어"
+  },
+  "profile": {
+    "edit_title": "프로필 수정",
+    "save": "저장",
+    "remove_profile_image": "프로필 사진 삭제",
+    "date_of_birth": "생년월일",
+    "day": "일",
+    "month": "월",
+    "year": "년",
+    "months": [
+      "1월",
+      "2월",
+      "3월",
+      "4월",
+      "5월",
+      "6월",
+      "7월",
+      "8월",
+      "9월",
+      "10월",
+      "11월",
+      "12월"
+    ],
+    "display_name": "닉네임",
+    "display_name_placeholder": "최대 50자까지 입력 가능합니다",
+    "description": "소개",
+    "description_placeholder": "자신을 간단하게 소개해 주세요"
   }
 }

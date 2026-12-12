@@ -1,19 +1,48 @@
 {
   "landing": {
-    "title": "はじめよう ",
+    "title": "はじめましょう、",
     "app_name": "ChatIng",
-    "description": "言葉は人よりも雄弁に、多くを語る。",
+    "description": "言葉は人以上に雄弁に、多くを語る。",
     "get_started": "はじめる"
   },
   "auth": {
     "phone_no": "電話番号",
     "input_placeholder_ph": "電話番号を入力してください",
-    "get_otp": "認証コードを取得",
-    "otp": "認証コードの入力",
-    "input_placeholderr_otp": "デバイスに送信された6桁の認証コードを入力してください",
-    "verify": "確認"
+    "get_otp": "OTPを取得",
+    "otp": "OTPを入力",
+    "input_placeholderr_otp": "デバイスに送信された6桁のOTPを入力してください",
+    "verify": "認証",
+    "encrypted": "エンドツーエンドで暗号化されています",
+    "powered": "提供: Community"
   },
   "common": {
     "language": "言語"
+  },
+  "profile": {
+    "edit_title": "プロフィール編集",
+    "save": "保存",
+    "remove_profile_image": "プロフィール画像を削除",
+    "date_of_birth": "生年月日",
+    "day": "日",
+    "month": "月",
+    "year": "年",
+    "months": [
+      "1月",
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月",
+      "11月",
+      "12月"
+    ],
+    "display_name": "表示名",
+    "display_name_placeholder": "50文字以内で名前を入力してください",
+    "description": "自己紹介",
+    "description_placeholder": "自己紹介を簡単に入力してください"
   }
 }

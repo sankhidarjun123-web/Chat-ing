@@ -2,7 +2,7 @@
   "landing": {
     "title": "ચાલો કરીએ ",
     "app_name": "ChatIng",
-    "description": "શબ્દો લોકો કરતાં વધુ મોટેથી બોલે છે, અને ઘણું બધું કહે છે.",
+    "description": "શબ્દો લોકો કરતાં વધુ બોલે છે અને ઘણું બધું કહે છે.",
     "get_started": "શરૂ કરો"
   },
   "auth": {
@@ -10,10 +10,39 @@
     "input_placeholder_ph": "તમારો ફોન નંબર દાખલ કરો",
     "get_otp": "OTP મેળવો",
     "otp": "OTP દાખલ કરો",
-    "input_placeholderr_otp": "તમારા ઉપકરણ પર મોકલેલ 6 અંકનો OTP દાખલ કરો",
-    "verify": "ચકાસો"
+    "input_placeholderr_otp": "તમારા ઉપકરણ પર મોકલેલ ૬ અંકનો OTP દાખલ કરો",
+    "verify": "ચકાસો",
+    "encrypted": "એન્ડ-ટૂ-એન્ડ એન્ક્રિપ્ટેડ",
+    "powered": "દ્વારા સંચાલિત: Community"
   },
   "common": {
     "language": "ભાષા"
+  },
+  "profile": {
+    "edit_title": "પ્રોફાઈલ સંપાદિત કરો",
+    "save": "સંગ્રહો",
+    "remove_profile_image": "પ્રોફાઈલ ફોટો દૂર કરો",
+    "date_of_birth": "જન્મ તારીખ",
+    "day": "દિવસે",
+    "month": "મહિનો",
+    "year": "વર્ષ",
+    "months": [
+      "જાન્યુઆરી",
+      "ફેબ્રુઆરી",
+      "માર્ચ",
+      "એપ્રિલ",
+      "મે",
+      "જૂન",
+      "જુલાઈ",
+      "ઓગસ્ટ",
+      "સપ્ટેમ્બર",
+      "ઓક્ટોબર",
+      "નવેમ્બર",
+      "ડિસેમ્બર"
+    ],
+    "display_name": "ડિસ્પ્લે નામ",
+    "display_name_placeholder": "વધુમાં વધુ ૫૦ અક્ષરોનું નામ દાખલ કરો",
+    "description": "વર્ણન",
+    "description_placeholder": "તમારા વિશે એક ટૂંકું વર્ણન લખો"
   }
 }

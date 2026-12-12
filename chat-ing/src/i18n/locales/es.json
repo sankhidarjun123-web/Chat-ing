@@ -2,7 +2,7 @@
   "landing": {
     "title": "Hagamos ",
     "app_name": "ChatIng",
-    "description": "Las palabras hablan más alto que las personas y dicen más.",
+    "description": "Las palabras dicen más que las personas y hablan por sí solas.",
     "get_started": "Empezar"
   },
   "auth": {
@@ -11,9 +11,38 @@
     "get_otp": "Obtener código",
     "otp": "Introduce el código",
     "input_placeholderr_otp": "Introduce el código de 6 dígitos enviado a tu dispositivo",
-    "verify": "Verificar"
+    "verify": "Verificar",
+    "encrypted": "Cifrado de extremo a extremo",
+    "powered": "Con la tecnología de: Community"
   },
   "common": {
     "language": "Idioma"
+  },
+  "profile": {
+    "edit_title": "Editar perfil",
+    "save": "Guardar",
+    "remove_profile_image": "eliminar foto de perfil",
+    "date_of_birth": "Fecha de nacimiento",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año",
+    "months": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ],
+    "display_name": "Nombre para mostrar",
+    "display_name_placeholder": "Introduce un nombre de máximo 50 caracteres",
+    "description": "Descripción",
+    "description_placeholder": "Escribe una breve descripción sobre ti"
   }
 }

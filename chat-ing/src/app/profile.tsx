@@ -1,4 +1,4 @@
-import { View, ScrollView, Text, Pressable } from "react-native";
+import { View, Text, Pressable } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import Button from "@/components/commons/Button";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,17 +10,71 @@ import { ArrowBigLeft, ImagePlus } from "lucide-react-native";
 import Input from "@/components/commons/Input";
 import { Image } from "react-native";
 import { pickImage } from "../../utils/images";
+import Selector from "@/components/commons/Selector";
+import { useTranslation } from "react-i18next";
 
 
 export default function ProfileScreen() {
 
     const { theme } = useTheme();
+    const { t } = useTranslation();
     const [profileInfo, setProfileInfo] = useState<User>({
         display_name: "",
         profile_image: null,
         date_of_birth: null,
         description: ""
     });
+
+
+    const [dob, setDob] = useState({
+        day: "",
+        month: "",
+        year: ""
+    });
+
+    const months = t("profile.months", { returnObjects: true }) as string[];
+
+    const currentYear = new Date().getFullYear();
+
+    const years = Array.from(
+        { length: 100 },
+        (_, i) => String(currentYear - i)
+    );
+
+    const daysInMonth = dob.month && dob.year
+        ? new Date(
+            Number(dob.year),
+            Number(dob.month),
+            0
+        ).getDate()
+        : 31;
+
+    const days = Array.from(
+        { length: daysInMonth },
+        (_, i) => String(i + 1)
+    );
+
+
+    const updateDOB = (
+        day: string,
+        month: string,
+        year: string
+    ) => {
+        setDob({ day, month, year });
+
+        if (day && month && year) {
+            const formattedDate = [
+                year,
+                month.padStart(2, "0"),
+                day.padStart(2, "0")
+            ].join("-");
+
+            setProfileInfo(prev => ({
+                ...prev,
+                date_of_birth: formattedDate
+            }));
+        }
+    };
 
     const pickProfileImage = async () => {
 
@@ -54,10 +108,10 @@ export default function ProfileScreen() {
                 fontWeight: "bold",
                 fontSize: 18
             }}>
-                Profile Edit
+                {t("profile.edit_title")}
             </Text>
 
-            <Button title="Save"
+            <Button title={t("profile.save")}
                 componentStyle={{
                     width: "auto"
                 }}
@@ -129,7 +183,7 @@ export default function ProfileScreen() {
                         fontWeight: "bold",
                         marginTop: 10
                     }}>
-                        remove profile image
+                        {t("profile.remove_profile_image")}
                     </Text>
                 </Pressable>}
             </View>
@@ -138,17 +192,108 @@ export default function ProfileScreen() {
                 backgroundColor: theme.background,
             }}>
 
+
+                {/*Date of Birth*/}
+                <View className="gap-2 w-full">
+
+                    <Text
+                        className="text-2xl font-bold"
+                        style={{ color: theme.textPrimary }}
+                    >
+                        {t("profile.date_of_birth")}
+                    </Text>
+
+                    <View className="flex-row gap-2 w-full">
+
+                        {/* Day */}
+                        <View className="flex-1">
+                            <Selector
+                                title={dob.day || t("profile.day")}
+                                options={days.map(day => ({
+                                    label: day,
+                                    value: day,
+                                    highlight: dob.day === day,
+                                    onPress: () => {
+                                        updateDOB(day, dob.month, dob.year);
+                                    }
+                                }))}
+                                componentStyle={{
+                                    borderRadius: 10,
+                                    padding: 10,
+                                    borderColor: theme.primary,
+                                    borderWidth: 1
+                                }}
+                            />
+                        </View>
+
+                        {/* Month */}
+                        <View className="flex-1">
+                            <Selector
+                                title={
+                                    dob.month
+                                        ? months[Number(dob.month) - 1]
+                                        : t("profile.month")
+                                }
+                                options={months.map((month, index) => ({
+                                    label: month,
+                                    value: String(index + 1),
+                                    highlight: dob.month === String(index + 1),
+                                    onPress: () => {
+                                        updateDOB(
+                                            dob.day,
+                                            String(index + 1),
+                                            dob.year
+                                        );
+                                    }
+                                }))}
+                                componentStyle={{
+                                    borderRadius: 10,
+                                    padding: 10,
+                                    borderColor: theme.primary,
+                                    borderWidth: 1
+                                }}
+                            />
+                        </View>
+
+                        {/* Year */}
+                        <View className="flex-1">
+                            <Selector
+                                title={dob.year || t("profile.year")}
+                                options={years.map(year => ({
+                                    label: year,
+                                    value: year,
+                                    highlight: dob.year === year,
+                                    onPress: () => {
+                                        updateDOB(
+                                            dob.day,
+                                            dob.month,
+                                            year
+                                        );
+                                    }
+                                }))}
+                                componentStyle={{
+                                    borderRadius: 10,
+                                    padding: 10,
+                                    borderColor: theme.primary,
+                                    borderWidth: 1
+                                }}
+                            />
+                        </View>
+
+                    </View>
+                </View>
+
                 {/*Display Name*/}
                 <View className="gap-2 w-full">
                     <Text className="w-full text-start text-2xl font-bold"
                         style={{
                             color: theme.textPrimary
                         }}>
-                        Display Name
+                        {t("profile.display_name")}
                     </Text>
 
 
-                    <Input placeholder="Enter a name max 50 characters" />
+                    <Input placeholder={t("profile.display_name_placeholder")} />
                 </View>
 
                 {/*Description*/}
@@ -157,10 +302,10 @@ export default function ProfileScreen() {
                         style={{
                             color: theme.textPrimary
                         }}>
-                        Description
+                        {t("profile.description")}
                     </Text>
 
-                    <Input placeholder="Write a brief description about yourself"
+                    <Input placeholder={t("profile.description_placeholder")}
                         multiline={true}
                         noOfLines={5}
                         componentStyle={{

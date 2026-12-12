@@ -19,5 +19,24 @@
 
     "common": {
         "language": "Language"
+    },
+
+    "profile": {
+        "edit_title": "Profile Edit",
+        "save": "Save",
+        "remove_profile_image": "remove profile image",
+        "date_of_birth": "Date of Birth",
+        "day": "Day",
+        "month": "Month",
+        "year": "Year",
+        "months": [
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        ],
+        "display_name": "Display Name",
+        "display_name_placeholder": "Enter a name max 50 characters",
+        "description": "Description",
+        "description_placeholder": "Write a brief description about yourself"
     }
 }

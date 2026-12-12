@@ -1,19 +1,48 @@
 {
   "landing": {
-    "title": "Mari lakukan ",
+    "title": "Mari kita mulai ",
     "app_name": "ChatIng",
-    "description": "Kata-kata berbicara lebih keras daripada manusia, dan menyampaikan lebih banyak.",
+    "description": "Kata-kata berbicara lebih keras daripada orang, dan mengungkapkan lebih banyak.",
     "get_started": "Mulai"
   },
   "auth": {
     "phone_no": "Nomor Telepon",
-    "input_placeholder_ph": "Masukkan nomor telepon Anda",
+    "input_placeholder_ph": "Masukkan nomor teleponmu",
     "get_otp": "Dapatkan OTP",
     "otp": "Masukkan OTP",
-    "input_placeholderr_otp": "Masukkan OTP 6 digit yang dikirim ke perangkat Anda",
-    "verify": "Verifikasi"
+    "input_placeholderr_otp": "Masukkan 6 digit OTP yang dikirim ke perangkatmu",
+    "verify": "Verifikasi",
+    "encrypted": "Terenkripsi ujung-ke-ujung",
+    "powered": "Didukung oleh: Community"
   },
   "common": {
     "language": "Bahasa"
+  },
+  "profile": {
+    "edit_title": "Edit Profil",
+    "save": "Simpan",
+    "remove_profile_image": "hapus foto profil",
+    "date_of_birth": "Tanggal Lahir",
+    "day": "Hari",
+    "month": "Bulan",
+    "year": "Tahun",
+    "months": [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ],
+    "display_name": "Nama Tampilan",
+    "display_name_placeholder": "Masukkan nama maksimal 50 karakter",
+    "description": "Deskripsi",
+    "description_placeholder": "Tulis deskripsi singkat tentang dirimu"
   }
 }
