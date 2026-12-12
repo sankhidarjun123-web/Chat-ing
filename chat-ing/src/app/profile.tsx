@@ -12,12 +12,13 @@ import { Image } from "react-native";
 import { pickImage } from "../../utils/images";
 import Selector from "@/components/commons/Selector";
 import { useTranslation } from "react-i18next";
-
+import { useRouter } from "expo-router";
 
 export default function ProfileScreen() {
 
     const { theme } = useTheme();
     const { t } = useTranslation();
+    const router = useRouter();
     const [profileInfo, setProfileInfo] = useState<User>({
         display_name: "",
         profile_image: null,
@@ -111,7 +112,7 @@ export default function ProfileScreen() {
                 {t("profile.edit_title")}
             </Text>
 
-            <Button title={t("profile.save")}
+            <Button onPress={() => router.replace("/(tabs)") } title={t("profile.save")}
                 componentStyle={{
                     width: "auto"
                 }}

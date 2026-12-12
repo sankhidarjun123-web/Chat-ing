@@ -33,6 +33,7 @@ export default function TabLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="authenticate" />
         <Stack.Screen name="profile" />
+        <Stack.Screen name="(tabs)" />
       </Stack>
     </ThemeProvider>
   );
