@@ -1,12 +1,15 @@
-
 import React, { forwardRef } from "react";
+import { ButtonType } from "./Button";
 import {
     TextInput,
     TextStyle,
     ViewStyle,
     TextInputProps,
+    View,
+    ReturnKeyTypeOptions,
 } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
+import Button from "./Button";
 
 interface InputProps {
     value?: string;
@@ -20,6 +23,9 @@ interface InputProps {
     multiline?: boolean;
     noOfLines?: number;
     onKeyPress?: TextInputProps["onKeyPress"];
+    keyboardKeyType?: ReturnKeyTypeOptions;
+    leftButtons?: ButtonType[];
+    rightButtons?: ButtonType[];
 }
 
 type InputRef = React.ElementRef<typeof TextInput>;
@@ -38,40 +44,78 @@ const Input = forwardRef<InputRef, InputProps>(
             componentStyle = {},
             textStyle = {},
             limit,
+            keyboardKeyType = "done",
+            leftButtons = [],
+            rightButtons = []
         },
         ref
     ) => {
         const { theme } = useTheme();
 
         return (
-            <TextInput
-                ref={ref}
-                className="w-full h-12 px-4 py-3 rounded-2xl shadow-lg"
-                value={value}
-                onChangeText={(text) => {
-                    if (limit !== undefined && text.length > limit) return;
-                    onChangeText?.(text);
-                }}
-                onKeyPress={onKeyPress}
-                placeholder={placeholder}
-                placeholderTextColor={textStyle.color || theme.textPrimary}
-                secureTextEntry={secureTextEntry}
-                keyboardType={keyboardType}
-                multiline={multiline}
-                numberOfLines={noOfLines}
-                textAlignVertical="top"
-                style={[
+            <View className="w-full h-12 rounded-2xl shadow-lg"
+                style={
                     {
                         ...componentStyle,
                         backgroundColor: componentStyle.backgroundColor || theme.inputBackground,
-                        color: textStyle.color || theme.textPrimary,
                         borderColor: componentStyle.borderColor || theme.primary,
                         borderWidth: componentStyle.borderWidth || 1,
-                    },
-                    textStyle,
-                ]}
-                maxLength={limit}
-            />
+                    }
+                }
+            >
+
+                {/*Buttons on the left side*/}
+                {leftButtons.map((b, i) => (
+                    <View key={i}>
+                        <Button 
+                        title={b.title}
+                        icon={b.icon}
+                        onPress={b.onPress}
+                        componentStyle={b.componentStyle}
+                        textStyle={b.textStyle}
+                        />
+                    </ View>
+                ))}
+
+                {/*Main text input*/}
+                <TextInput
+                    returnKeyType={keyboardKeyType}
+                    style={{
+                        ...textStyle,
+                        color: textStyle.color || theme.textPrimary
+                    }}
+                    ref={ref}
+                    className="flex-1 px-4 py-3"
+                    value={value}
+                    onChangeText={(text) => {
+                        if (limit !== undefined && text.length > limit) return;
+                        onChangeText?.(text);
+                    }}
+                    onKeyPress={onKeyPress}
+                    placeholder={placeholder}
+                    placeholderTextColor={textStyle.color || theme.textPrimary}
+                    secureTextEntry={secureTextEntry}
+                    keyboardType={keyboardType}
+                    multiline={multiline}
+                    numberOfLines={noOfLines}
+                    textAlignVertical="top"
+                    maxLength={limit}
+                />
+
+                {/*Buttons on the right side*/}
+                {rightButtons.map((b, i) => (
+                    <View key={i}>
+                        <Button 
+                        title={b.title}
+                        icon={b.icon}
+                        onPress={b.onPress}
+                        componentStyle={b.componentStyle}
+                        textStyle={b.textStyle}
+                        />
+                    </ View>
+                ))}
+
+            </View>
         );
     }
 );

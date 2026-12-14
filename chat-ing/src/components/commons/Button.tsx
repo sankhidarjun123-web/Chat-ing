@@ -2,18 +2,23 @@ import { Pressable, Text, ViewStyle, TextStyle } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import type { LucideIcon } from "lucide-react-native";
 
+
+export interface ButtonType { 
+    title?: string; 
+    onPress?: () => void;
+    componentStyle?: ViewStyle;
+    textStyle?: TextStyle;
+    icon?: null | LucideIcon;
+};
+
+
 const Button = ({ 
     title = "",
     icon = null, 
     onPress = () => {},
     componentStyle = {} as ViewStyle,
     textStyle = {} as TextStyle
-}: { title?: string; 
-    onPress?: () => void;
-    componentStyle?: ViewStyle;
-    textStyle?: TextStyle;
-    icon?: null | LucideIcon;
-}) => {
+}: ButtonType) => {
 
     const { theme } = useTheme();
 
