@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from "react-i18next";
 import AppName from "../commons/AppName";
+import { ButtonType } from "../commons/Button";
 
 
 const TopSearch = () => {
@@ -15,6 +16,11 @@ const TopSearch = () => {
     const { t } = useTranslation();
     const { theme } = useTheme();
     const [searchQuery, setSearchQuery] = useState("");
+
+
+    const leftButtons: ButtonType[] = [
+        { title: "", icon: Search, onPress: () => {} }
+    ];
 
     const openCamera = async () => {
         const permission = await ImagePicker.requestCameraPermissionsAsync();
@@ -51,37 +57,18 @@ const TopSearch = () => {
         {/*Search bar*/}
         <View className="flex items-center flex-row w-full">
 
-            <View className="h-12 px-4 py-3" style={{
-                width: "auto",
-                borderBottomRightRadius: 0,
-                borderTopRightRadius: 0,
-                borderBottomLeftRadius: 50,
-                borderTopLeftRadius: 50,
-                borderColor: "transparent",
-                backgroundColor: theme.surfaceSecondary,
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center"
-            }}
-            >
-                <Search color={theme.textSecondary} size={20} />
-            </View>
-
             <Input placeholder={t('tabs.search')}
                 onChangeText={setSearchQuery}
                 value={searchQuery}
                 componentStyle={{
                     flex: 1,
                     width: "auto",
-                    borderBottomRightRadius: 50,
-                    borderTopRightRadius: 50,
-                    borderBottomLeftRadius: 0,
-                    borderTopLeftRadius: 0,
+                    borderRadius: 50,
                     borderColor: "transparent",
                     backgroundColor: theme.surfaceSecondary,
                     boxShadow: "none"
                 }}
-
+                leftButtons={leftButtons}
                 textStyle={{
                     color: theme.textSecondary
                 }}

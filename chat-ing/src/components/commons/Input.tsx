@@ -26,6 +26,7 @@ interface InputProps {
     keyboardKeyType?: ReturnKeyTypeOptions;
     leftButtons?: ButtonType[];
     rightButtons?: ButtonType[];
+    className?: string;
 }
 
 type InputRef = React.ElementRef<typeof TextInput>;
@@ -46,14 +47,15 @@ const Input = forwardRef<InputRef, InputProps>(
             limit,
             keyboardKeyType = "done",
             leftButtons = [],
-            rightButtons = []
+            rightButtons = [],
+            className = ""
         },
         ref
     ) => {
         const { theme } = useTheme();
 
         return (
-            <View className="flex flex-row gap-2 w-full h-12 rounded-2xl shadow-lg"
+            <View className={`flex flex-row gap-2 w-full h-12 rounded-2xl shadow-lg ${className}`}
                 style={
                     {
                         ...componentStyle,

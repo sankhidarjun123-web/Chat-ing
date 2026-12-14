@@ -12,6 +12,7 @@
       "infoPlist": {}
     },
     "android": {
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/chat-icon.png"
@@ -41,6 +42,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8e4b82d9-edf9-4e37-a833-529b8f80b58c"
+      }
     }
   }
 }
