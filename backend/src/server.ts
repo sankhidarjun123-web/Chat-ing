@@ -13,7 +13,7 @@ app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 
 
-app.use("/system", systemRoutes);
+app.use("/api/health", systemRoutes);
 
 
 app.listen(PORT, () => {
