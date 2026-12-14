@@ -34,6 +34,7 @@ export default function TabLayout() {
         <Stack.Screen name="authenticate" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="chat/[id]" />
       </Stack>
     </ThemeProvider>
   );

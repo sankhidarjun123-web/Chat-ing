@@ -1,12 +1,21 @@
 import { View, Text, Image, Pressable } from 'react-native';
 import { useTheme } from '../../theme/ThemeProvider';
+import { useRouter } from 'expo-router';
+
 
 const ChatInfo = ({ chat }: { chat: any }) => {
 
     const { theme } = useTheme();
+    const router = useRouter();
+
 
     return (
-        <Pressable className="flex-row items-center py-3 px-4" style={{ backgroundColor: theme.surface }}>
+        <Pressable 
+        onPress={() => router.push({ pathname: "/chat/[id]",
+            params: { id: chat.id }
+        })}
+        className="flex-row items-center py-3 px-4" 
+        style={{ backgroundColor: theme.surface }}>
             <Image
                 source={{ uri: chat.image }}
                 className="h-14 w-14 rounded-full"

@@ -1,23 +1,20 @@
 {
   "expo": {
-    "name": "chat-ing",
+    "name": "ChatIng",
     "slug": "chat-ing",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/chat-icon.png",
     "scheme": "chating",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/chat-icon.png",
       "infoPlist": {}
     },
     "android": {
-      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/chat-icon.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.sankhidarjun123.chating"
@@ -32,8 +29,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/expo.icon/app-icon.png",
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/chat-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain"
         }
