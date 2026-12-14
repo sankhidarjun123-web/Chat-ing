@@ -3,26 +3,33 @@ import { useTheme } from "@/theme/ThemeProvider";
 import ChatBubble from "./ChatBubble";
 
 
-
-const MessageSection = () => {
+const MessageSection = ({ messages }: { messages: any[] }) => {
     const { theme } = useTheme();
-
     return (
         <ScrollView
             className="flex-1"
-            contentContainerStyle={{
-                gap: 5,
-                padding: 20,
-                flexGrow: 1
-            }}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             style={{
-                backgroundColor: theme.background
+                backgroundColor: theme.background,
+                transform: [{ scaleY: -1 }],
+            }}
+            contentContainerStyle={{
+                padding: 20,
+                gap: 5,
+                flexGrow: 1,
             }}
         >
-            {Array.from({ length: 9 }).map((_, i) => (
-                <ChatBubble key={i} message="Hello" />
+            {messages.map((item) => (
+                <View
+                    key={item.id}
+                    style={{ transform: [{ scaleY: -1 }] }}
+                >
+                    <ChatBubble
+                        message={item.message}
+                        personal={item.personal}
+                    />
+                </View>
             ))}
         </ScrollView>
     );

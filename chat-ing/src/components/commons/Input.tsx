@@ -27,6 +27,7 @@ interface InputProps {
     leftButtons?: ButtonType[];
     rightButtons?: ButtonType[];
     className?: string;
+    onSubmitEditing?: () => void
 }
 
 type InputRef = React.ElementRef<typeof TextInput>;
@@ -48,7 +49,8 @@ const Input = forwardRef<InputRef, InputProps>(
             keyboardKeyType = "done",
             leftButtons = [],
             rightButtons = [],
-            className = ""
+            className = "",
+            onSubmitEditing = () => console.log("Submitted")
         },
         ref
     ) => {
@@ -86,6 +88,7 @@ const Input = forwardRef<InputRef, InputProps>(
                         ...textStyle,
                         color: textStyle.color || theme.textPrimary
                     }}
+                    onSubmitEditing={onSubmitEditing}
                     ref={ref}
                     className="flex-1 px-4 py-3"
                     value={value}
