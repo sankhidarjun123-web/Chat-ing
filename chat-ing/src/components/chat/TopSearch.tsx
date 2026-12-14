@@ -1,4 +1,4 @@
-import { View, Text, Pressable, Alert } from "react-native";
+import { View, Pressable, Alert } from "react-native";
 import { useTheme } from "../../theme/ThemeProvider";
 import Input from "../commons/Input";
 import { useState } from "react";
@@ -6,6 +6,7 @@ import { Search, Camera, EllipsisVertical } from "lucide-react-native";
 import { useRouter } from "expo-router";
 import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from "react-i18next";
+import AppName from "../commons/AppName";
 
 
 const TopSearch = () => {
@@ -36,7 +37,7 @@ const TopSearch = () => {
 
         {/*Title and top*/}
         <View className="flex flex-row w-full items-center">
-            <Text className="text-3xl p-2 flex items-center justify-center font-bold" style={{ color: theme.accent }}>ChatIng</Text>
+            <AppName />
 
             <View className="flex flex-row gap-5 ml-auto items-center">
                 <Pressable className="p-2 rounded-full" onPress={openCamera}>

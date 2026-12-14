@@ -53,7 +53,7 @@ const Input = forwardRef<InputRef, InputProps>(
         const { theme } = useTheme();
 
         return (
-            <View className="w-full h-12 rounded-2xl shadow-lg"
+            <View className="flex flex-row gap-2 w-full h-12 rounded-2xl shadow-lg"
                 style={
                     {
                         ...componentStyle,
@@ -71,8 +71,8 @@ const Input = forwardRef<InputRef, InputProps>(
                         title={b.title}
                         icon={b.icon}
                         onPress={b.onPress}
-                        componentStyle={b.componentStyle}
-                        textStyle={b.textStyle}
+                        componentStyle={{ width: "auto", padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
+                        textStyle={{ color: theme.textSecondary, ...b.textStyle }}
                         />
                     </ View>
                 ))}
@@ -109,8 +109,8 @@ const Input = forwardRef<InputRef, InputProps>(
                         title={b.title}
                         icon={b.icon}
                         onPress={b.onPress}
-                        componentStyle={b.componentStyle}
-                        textStyle={b.textStyle}
+                        componentStyle={{ width: "auto",  padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
+                        textStyle={{ color: theme.textSecondary, ...b.textStyle }}
                         />
                     </ View>
                 ))}

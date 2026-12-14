@@ -1,4 +1,4 @@
-import { View, Text, Image, Pressable } from "react-native";
+import { View, Text, Pressable, Image } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import Back from "../commons/Back";
 import { EllipsisVertical } from "lucide-react-native";
@@ -14,12 +14,14 @@ const ChatTop = () => {
     }}>
         <Back />
 
-        <Image source={{ uri: "https://reactnative.dev/img/tiny_logo.png" }}
-        style={{
-            aspectRatio: "1/1",
-            borderRadius: 50,
-            height: "100%"
-        }} />
+        <Image
+            source={{ uri: "https://i.pravatar.cc/150?img=12" }}
+            style={{
+                height: "100%",
+                aspectRatio: 1/1,
+                borderRadius: 50
+            }}
+        />
 
         <View className="flex gap-2 h-full justify-start font-bold text-lg">
             <Text style={{

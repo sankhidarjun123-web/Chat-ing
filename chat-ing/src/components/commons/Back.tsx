@@ -11,7 +11,7 @@ const Back = () => {
     const { theme } = useTheme();
 
     return <Pressable onPress={() => router.back()}>
-        <ArrowLeft size={20} color={theme.textSecondary} />
+        <ArrowLeft size={24} color={theme.textSecondary} />
     </Pressable>
 } 
 
