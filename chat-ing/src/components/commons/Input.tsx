@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState, useEffect } from "react";
 import { ButtonType } from "./Button";
 import {
     TextInput,
@@ -55,12 +55,23 @@ const Input = forwardRef<InputRef, InputProps>(
         ref
     ) => {
         const { theme } = useTheme();
+        const [inputHeight, setInputHeight] = useState(40);
+
+
+        useEffect(() => {
+
+            if(value?.length === 0) {
+                setInputHeight(40);
+            }
+            
+        }, [value]);
 
         return (
-            <View className={`flex flex-row gap-2 w-full h-12 rounded-2xl shadow-lg ${className}`}
+            <View className={`flex flex-row gap-2 w-full ${multiline && noOfLines === 1 ? "items-end" : "items-center"} rounded-2xl shadow-lg ${className}`}
                 style={
                     {
                         ...componentStyle,
+                        maxHeight: 144,
                         backgroundColor: componentStyle.backgroundColor || theme.inputBackground,
                         borderColor: componentStyle.borderColor || theme.primary,
                         borderWidth: componentStyle.borderWidth || 1,
@@ -71,12 +82,12 @@ const Input = forwardRef<InputRef, InputProps>(
                 {/*Buttons on the left side*/}
                 {leftButtons.map((b, i) => (
                     <View key={i}>
-                        <Button 
-                        title={b.title}
-                        icon={b.icon}
-                        onPress={b.onPress}
-                        componentStyle={{ width: "auto", padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
-                        textStyle={{ color: theme.textSecondary, ...b.textStyle }}
+                        <Button
+                            title={b.title}
+                            icon={b.icon}
+                            onPress={b.onPress}
+                            componentStyle={{ width: "auto", height: multiline ? 40 : "auto", padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
+                            textStyle={{ color: theme.textSecondary, ...b.textStyle }}
                         />
                     </ View>
                 ))}
@@ -86,14 +97,22 @@ const Input = forwardRef<InputRef, InputProps>(
                     returnKeyType={keyboardKeyType}
                     style={{
                         ...textStyle,
-                        color: textStyle.color || theme.textPrimary
+                        color: textStyle.color || theme.textPrimary,
+                        height: multiline ? inputHeight : "auto"
                     }}
-                    onSubmitEditing={onSubmitEditing}
+                    onSubmitEditing={() => { onSubmitEditing(); setInputHeight(40); }}
                     ref={ref}
                     className="flex-1 px-4 py-3"
                     value={value}
+                    onContentSizeChange={(event) => {
+                        const height = event.nativeEvent.contentSize.height;
+
+                        setInputHeight(Math.max(40, Math.min(height, 144)));
+                    }}
+                    scrollEnabled={inputHeight >= 144}
                     onChangeText={(text) => {
                         if (limit !== undefined && text.length > limit) return;
+
                         onChangeText?.(text);
                     }}
                     onKeyPress={onKeyPress}
@@ -110,12 +129,12 @@ const Input = forwardRef<InputRef, InputProps>(
                 {/*Buttons on the right side*/}
                 {rightButtons.map((b, i) => (
                     <View key={i}>
-                        <Button 
-                        title={b.title}
-                        icon={b.icon}
-                        onPress={b.onPress}
-                        componentStyle={{ width: "auto",  padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
-                        textStyle={{ color: theme.textSecondary, ...b.textStyle }}
+                        <Button
+                            title={b.title}
+                            icon={b.icon}
+                            onPress={b.onPress}
+                            componentStyle={{ width: "auto", height: multiline ? 40 : "auto", padding: 7, boxShadow: "none", backgroundColor: "transparent", ...b.componentStyle }}
+                            textStyle={{ color: theme.textSecondary, ...b.textStyle }}
                         />
                     </ View>
                 ))}

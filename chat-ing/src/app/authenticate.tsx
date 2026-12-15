@@ -118,7 +118,7 @@ export default function AuthenticateScreen() {
                                     textAlign: "center"
                                 }}
                                 componentStyle={{
-                                    width: "auto",
+                                    width: 45,
                                     aspectRatio: "1/1"
                                 }}
                             />))}

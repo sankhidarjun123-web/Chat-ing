@@ -36,7 +36,7 @@ const ChatBottom = ({ messages, setMessages }: { messages: any[], setMessages: R
         setMessage("");
     }
     return (
-        <View className="w-full flex gap-2 items-center flex-row px-5 pt-5 pb-2" style={{
+        <View className="w-full flex gap-2 items-end flex-row px-5 pt-5 pb-2" style={{
             backgroundColor: theme.background
         }}>
             <Input
