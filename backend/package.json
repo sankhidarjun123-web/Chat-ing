@@ -23,6 +23,9 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "pg": "^8.23.1"
+    "libphonenumber-js": "^1.13.18",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0",
+    "twilio": "^6.4.0"
   }
 }

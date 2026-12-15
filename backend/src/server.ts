@@ -10,6 +10,9 @@ import systemRoutes from "./routes/system.route.js";
 // Middlewares
 import globalErrorHandler from "./middlewares/error.middleware.js";
 
+// Redis
+import { connectRedis, disconnectRedis } from './config/redis.config.js';
+
 const app = express();
 const PORT = process.env.PORT || 5671;
 
@@ -23,8 +26,44 @@ app.use("/api/health", systemRoutes);
 app.use(globalErrorHandler);
 
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}/`);
-});
+// Server starting and redis connections
+const startServer = async () => {
+
+    try {
+
+        // connecting redis
+        await connectRedis();
+
+        // server starting and listening on port
+        const server = app.listen(PORT, () => {
+            console.log(`Server running live on: http:/localhost:${PORT}/`);
+        });
 
 
+        /* Whenever the server is shutdown, the redis is disconnected
+        first then shutdown happens.*/
+        const shutdown = async () => {
+            console.log("Shutting down server....");
+            server.close(async () => {
+
+                try {
+                await disconnectRedis();  // disconnecting redis
+                console.log("Redis disconnected!");
+                process.exit(0);
+                } catch (error) {
+                    console.error("Error occured while shutting down: ", error);
+                    process.exit(1);
+                }
+            });
+
+        }
+
+        process.on("SIGTERM", shutdown);
+        process.on("SIGINT", shutdown);
+    } catch (error) {
+        console.error("Error occured in server processes: ", error);
+        process.exit(1);
+    }
+}
+
+startServer();

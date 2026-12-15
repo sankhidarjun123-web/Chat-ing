@@ -1,6 +1,6 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import pool from "../config/database.js";
+import pool from "../config/postgres.config.js";
 import { performance } from "node:perf_hooks";
 
 const router = Router();
