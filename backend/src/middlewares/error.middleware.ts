@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import AppError from "../services/error.services.js";
 
 
@@ -6,7 +6,8 @@ import AppError from "../services/error.services.js";
 const globalErrorHandler = (
     error: Error | AppError,
     req: Request,
-    res: Response
+    res: Response,
+    next: NextFunction
 ) => {
 
     const statusCode = error instanceof AppError ? error.statusCode : 500;

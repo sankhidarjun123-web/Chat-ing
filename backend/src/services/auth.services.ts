@@ -8,7 +8,7 @@ import { randomInt } from "node:crypto";
 
 
 
-function getPhoneNumber(phone: string, countryCode: CountryCode): string {
+export function getPhoneNumber(phone: string, countryCode: CountryCode): string {
     // phone number empty
     if (phone.length === 0) {
         throw new AppError("Phone number is required", 400);

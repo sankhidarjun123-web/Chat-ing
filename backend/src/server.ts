@@ -5,7 +5,7 @@ import cors from "cors";
 
 // Routes
 import systemRoutes from "./routes/system.route.js";
-
+import authRoutes from "./routes/auth.route.js";
 
 // Middlewares
 import globalErrorHandler from "./middlewares/error.middleware.js";
@@ -20,9 +20,11 @@ app.use(express.json());
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 
-
+// Api calls
 app.use("/api/health", systemRoutes);
+app.use("/api/phone", authRoutes);
 
+// Global middleware handler
 app.use(globalErrorHandler);
 
 
