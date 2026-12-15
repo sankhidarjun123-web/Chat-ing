@@ -4,6 +4,8 @@ import { isValidPhoneNumber, parsePhoneNumber } from 'libphonenumber-js';
 import type { CountryCode } from "libphonenumber-js";
 import redis from "../config/redis.config.js";
 import { randomInt } from "node:crypto";
+import pool from "../config/postgres.config.js";
+import { signToken } from "../config/token.config.js";
 
 
 
@@ -36,7 +38,7 @@ export function getPhoneNumber(phone: string, countryCode: CountryCode): string 
 
 // Service to register new user
 export const sendOtp = async (
-    phone: string, 
+    phone: string,
     countryCode: CountryCode
 ) => {
 
@@ -65,8 +67,8 @@ export const sendOtp = async (
 
 // Verifying the otp
 export const verifyOtp = async (
-    phone: string, 
-    countryCode: CountryCode, 
+    phone: string,
+    countryCode: CountryCode,
     otp: string
 ) => {
 
@@ -74,7 +76,7 @@ export const verifyOtp = async (
 
     const storedOtp = await redis.get(`otp:${phoneNumber}`);
 
-    if(storedOtp && otp.toString() === storedOtp) {
+    if (storedOtp && otp.toString() === storedOtp) {
         await redis.del(`otp:${phoneNumber}`);
         return {
             sucess: true,
@@ -86,4 +88,62 @@ export const verifyOtp = async (
         success: false,
         message: "Otp invalid or expired"
     }
+}
+
+
+/*Storing the user mobile number in the database
+if it doesn't exists, and sending the jwt signed token
+for the session in the application.*/
+export const verifyUser = async (
+    phone: string, 
+    countryCode: CountryCode, 
+    verified: boolean
+) => {
+
+    try {
+        if (!verified) {
+            throw new AppError("The user is not verified yet", 422);
+        }
+
+        const result = await pool.query(`
+        INSERT INTO public.users (phone, country_code, verified)
+        VALUES (
+          $1,
+          $2,
+          TRUE
+        )
+        ON CONFLICT (phone) DO NOTHING
+        RETURNING id, phone, country_code, verified
+        `, [
+            phone,
+            countryCode
+        ]);
+
+        // The user already existed and insert query skipped it.
+        let user = result.rows[0];
+        if(result.rows.length === 0) {
+            const findRes = await pool.query(`
+                SELECT * FROM public.users
+                WHERE phone = $1 AND country_code = $2
+            `, [phone, countryCode]);
+
+            user = findRes.rows[0];
+        }
+
+
+        const token = signToken(user.id);
+
+        return {
+            success: true,
+            message: "User verified successfully",
+            isNewUser: result.rows.length > 0,
+            token
+        }
+    } catch (error: unknown) {
+
+        if (error instanceof Error) {
+            throw error;
+        }
+    }
+
 }
