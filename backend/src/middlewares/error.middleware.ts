@@ -10,6 +10,8 @@ const globalErrorHandler = (
     next: NextFunction
 ) => {
 
+    console.error("Error: ", error);
+    
     const statusCode = error instanceof AppError ? error.statusCode : 500;
 
     const message = error instanceof AppError ? error.message : "Internal Server Error";

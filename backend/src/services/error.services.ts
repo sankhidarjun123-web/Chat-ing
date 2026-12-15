@@ -8,7 +8,7 @@ export default class AppError extends Error {
 
         this.statusCode = statusCode;
         this.status = String(statusCode).startsWith('4') ? 'failed' : 'error';
-        this.isOperational = true;
+        this.isOperational = false;
 
         // Restores prototype chain (important when targeting older JS versions in TS)
         Object.setPrototypeOf(this, new.target.prototype);

@@ -50,11 +50,15 @@ export const sendOtp = async (
         EX: 120
     });
 
-    // sms with twilio
+    // sms with twilio, use after the payments
+    /*
     await sendSMS(
         phoneNumber,
         `Your verification code is ${otp}`
     );
+    */
+
+    console.log(`The otp for ${phoneNumber} is: `, otp);
 
     return {
         success: true,
@@ -79,7 +83,7 @@ export const verifyOtp = async (
     if (storedOtp && otp.toString() === storedOtp) {
         await redis.del(`otp:${phoneNumber}`);
         return {
-            sucess: true,
+            success: true,
             message: "Otp correct"
         }
     }
