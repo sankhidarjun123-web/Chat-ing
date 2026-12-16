@@ -2,6 +2,27 @@ import type { Request, Response, NextFunction } from "express";
 import AppError from "../services/error.services.js";
 import * as AuthServices from "../services/auth.services.js";
 
+
+
+// GET: /api/phone/user-info
+export const getUserInfo = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const user = await AuthServices.getUserById(res.locals.userId as string);
+        res.status(200).json({
+            success: true,
+            registered: true,
+            user
+        });
+    } catch (error) {
+        return next(error);
+    }
+}
+
+
 // POST: /api/phone/send-otp
 export const sendOtp = async (
     req: Request,

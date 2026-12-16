@@ -95,6 +95,24 @@ export const verifyOtp = async (
 }
 
 
+
+// Find the authenticated user's current profile and account information.
+export const getUserById = async (userId: string) => {
+    const result = await pool.query(`
+        SELECT id, phone, country_code, display_name, dob, description,
+               profile_image_url, last_seen_at, verified, created_at, updated_at
+        FROM public.users
+        WHERE id = $1
+        LIMIT 1
+    `, [userId]);
+
+    const user = result.rows[0];
+    if (!user) {
+        throw new AppError("User is not registered", 404);
+    }
+
+    return user;
+};
 /*Storing the user mobile number in the database
 if it doesn't exists, and sending the jwt signed token
 for the session in the application.*/
