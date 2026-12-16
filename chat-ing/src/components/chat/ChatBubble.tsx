@@ -12,7 +12,7 @@ const ChatBubble = ({ personal = false, message }: { personal?: boolean, message
         {/*Message Bubble having the message*/}
         <View
             style={{
-                maxWidth: "70%",
+                maxWidth: "95%",
                 padding: 12,
                 borderRadius: 12,
                 borderBottomLeftRadius: personal ? 12 : 0,

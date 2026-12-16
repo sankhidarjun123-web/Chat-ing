@@ -1,7 +1,7 @@
-import 'dotenv';
+import 'dotenv/config';
 import express from "express";
 import cors from "cors";
-
+import http from "http";
 
 // Routes
 import systemRoutes from "./routes/system.route.js";
@@ -13,8 +13,12 @@ import globalErrorHandler from "./middlewares/error.middleware.js";
 // Redis
 import { connectRedis, disconnectRedis } from './config/redis.config.js';
 
+// Sockets
+import { createSocketServer } from './config/socket.config.js';
+
 const app = express();
 const PORT = process.env.PORT || 5671;
+
 
 app.use(express.json());
 app.use(cors());
@@ -27,6 +31,7 @@ app.use("/api/phone", authRoutes);
 // Global middleware handler
 app.use(globalErrorHandler);
 
+const httpServer = http.createServer(app);
 
 // Server starting and redis connections
 const startServer = async () => {
@@ -36,8 +41,12 @@ const startServer = async () => {
         // connecting redis
         await connectRedis();
 
+
+        // socket server starting and returning it's instance
+        const io = createSocketServer(httpServer);
+
         // server starting and listening on port
-        const server = app.listen(PORT, () => {
+        httpServer.listen(PORT, () => {
             console.log(`Server running live on: http:/localhost:${PORT}/`);
         });
 
@@ -46,7 +55,7 @@ const startServer = async () => {
         first then shutdown happens.*/
         const shutdown = async () => {
             console.log("Shutting down server....");
-            server.close(async () => {
+            io.close(async () => {
 
                 try {
                 await disconnectRedis();  // disconnecting redis
