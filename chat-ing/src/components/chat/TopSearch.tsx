@@ -54,7 +54,7 @@ const TopSearch = () => {
             <AppName />
 
             <View className="flex flex-row gap-5 ml-auto items-center">
-                <Pressable className="p-2 rounded-full" onPress={openCamera}>
+                <Pressable className={`p-2 rounded-full active:bg-[var(--surface-secondary)]`} onPress={openCamera}>
                     <Camera color={theme.textPrimary} size={20} />
                 </Pressable>
 

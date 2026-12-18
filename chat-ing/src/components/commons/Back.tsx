@@ -10,7 +10,7 @@ const Back = () => {
     const router = useRouter();
     const { theme } = useTheme();
 
-    return <Pressable onPress={() => router.back()}>
+    return <Pressable onPress={() => router.back()} className="rounded-full p-2 active:bg-[var(--surface-secondary)]">
         <ArrowLeft size={24} color={theme.textSecondary} />
     </Pressable>
 } 

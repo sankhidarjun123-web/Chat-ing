@@ -47,13 +47,15 @@ const DropDown = ({
     return (
         <View className={className}>
             <View ref={buttonRef} collapsable={false}>
-                <Pressable onPress={handleDropDownOpen}>
+                <Pressable onPress={handleDropDownOpen} className={`rounded-full p-2 
+                    active:bg-[var(--surface-secondary)]`}>
                     {children}
                 </Pressable>
             </View>
 
             {open && (
                 <View
+                    className="flex gap-3"
                     style={{
                         position: "absolute",
                         top: butPos.height + 8,
@@ -77,7 +79,7 @@ const DropDown = ({
                             <Pressable
                                 key={item.id}
                                 onPress={item.onPress}
-                                className="w-full p-2 flex gap-2 items-center flex-row"
+                                className="w-full p-2 flex gap-2 items-center active:bg-[var(--surface)] rounded-md flex-row"
                             >
                                 <Icon size={18} color={theme.textSecondary} />
                                 <Text style={{ color: theme.textSecondary }}>

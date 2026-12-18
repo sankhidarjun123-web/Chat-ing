@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { vars } from "nativewind";
+import { View } from 'react-native';
 
 
 const colors = {
@@ -55,6 +57,26 @@ interface ThemeContextProps {
 }
 
 
+const getThemeVariables = (theme: typeof colors.light) =>
+    vars({
+        "--background": theme.background,
+        "--surface": theme.surface,
+        "--surface-secondary": theme.surfaceSecondary,
+        "--primary": theme.primary,
+        "--primary-hover": theme.primaryHover,
+        "--accent": theme.accent,
+        "--text-primary": theme.textPrimary,
+        "--text-secondary": theme.textSecondary,
+        "--border": theme.border,
+        "--message-sent": theme.messageSent,
+        "--message-received": theme.messageReceived,
+        "--input-background": theme.inputBackground,
+        "--active-navigation": theme.activeNavigation,
+        "--success": theme.success,
+        "--error": theme.error,
+        "--notification": theme.notification,
+    });
+
 /*Theme Context*/
 const ThemeContext = createContext<ThemeContextProps | null>(null);
 
@@ -65,6 +87,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const [mode, setMode] = useState<Theme>("light");
     const [isThemeLoaded, setIsThemeLoaded] = useState(false);
+
+    useEffect(() => {
+        if (Platform.OS === "web") {
+            document.documentElement.setAttribute("data-theme", mode);
+        }
+    }, [mode]);
 
 
     useEffect(() => {
@@ -109,14 +137,30 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setTheme(mode === "light" ? "dark" : "light");
     }
 
-    return <ThemeContext.Provider value={{ theme: colors[mode], mode, toggleTheme, isThemeLoaded }}>
-        {children}
+    const currentTheme = colors[mode];
+
+    return <ThemeContext.Provider
+        value={{
+            theme: currentTheme,
+            mode,
+            toggleTheme,
+            isThemeLoaded
+        }}
+    >
+        <View
+            style={[
+                { flex: 1 },
+                getThemeVariables(currentTheme)
+            ]}
+        >
+            {children}
+        </View>
     </ThemeContext.Provider>
 }
 
 
 
-/*Custom Hook to use Theme Context*/ 
+/*Custom Hook to use Theme Context*/
 export const useTheme = () => {
     const context = useContext(ThemeContext);
 

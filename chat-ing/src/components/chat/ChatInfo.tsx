@@ -14,8 +14,8 @@ const ChatInfo = ({ chat }: { chat: any }) => {
         onPress={() => router.push({ pathname: "/chat/[id]",
             params: { id: chat.id }
         })}
-        className="flex-row items-center py-3 px-4" 
-        style={{ backgroundColor: theme.surface }}>
+        className="flex-row items-center py-3 px-4 bg-[var(--surface)] active:bg-[var(--surface-secondary)]" 
+        >
             <Image
                 source={{ uri: chat.image }}
                 className="h-14 w-14 rounded-full"

@@ -2,6 +2,7 @@ import { Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../../theme/ThemeProvider";
 import ChatInfo from "@/components/chat/ChatInfo";
+import Filters from "@/components/chat/Filters";
 
 
 
@@ -56,10 +57,13 @@ export default function Chats() {
     const { theme } = useTheme();
 
     return (<>
-
         {/*All chats of the current user*/}
         <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: 20, backgroundColor: theme.surface }}
             showsVerticalScrollIndicator={false}>
+            {/*Filters for chats*/}
+            <Filters />
+
+            {/*Chats*/}
             {chats.map((item) => (
                 <View key={item.id}>
                     <ChatInfo chat={item} />

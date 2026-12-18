@@ -40,7 +40,7 @@ const ChatTop = () => {
         </View>
 
 
-        <DropDown dropDownOptions={dropDownOptions} className="ml-36">
+        <DropDown dropDownOptions={dropDownOptions} className="ml-32">
             <EllipsisVertical size={20} color={theme.textPrimary} />
         </DropDown>
     </View>

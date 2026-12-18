@@ -10,6 +10,7 @@ export interface ButtonType {
     textStyle?: TextStyle;
     icon?: null | LucideIcon;
     className?: string;
+    touchEffect?: boolean;
 };
 
 
@@ -19,7 +20,8 @@ const Button = ({
     onPress = () => {},
     componentStyle = {} as ViewStyle,
     textStyle = {} as TextStyle,
-    className
+    className,
+    touchEffect = false
 }: ButtonType) => {
 
     const { theme } = useTheme();
@@ -37,7 +39,7 @@ const Button = ({
                 justifyContent: componentStyle.justifyContent || "center",
                 flexDirection: componentStyle.flexDirection || "row"
             }}
-            className={`p-3 bg-primary rounded-full shadow-xl ${className}`}>
+            className={`p-3 bg-primary rounded-full shadow-xl ${touchEffect && `active:bg-[var(--surface-secondary)] p-1 rounded-full`} ${className}`}>
 
             {Icon && <Icon color={textStyle.color || theme.textPrimary} />}
             <Text 
