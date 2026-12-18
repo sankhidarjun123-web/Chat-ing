@@ -8,6 +8,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from "react-i18next";
 import AppName from "../commons/AppName";
 import { ButtonType } from "../commons/Button";
+import DropDown, { type DropDownOption } from "../commons/DropDown";
+import { PlusCircle, Settings, CheckCheck } from "lucide-react-native";
 
 
 const TopSearch = () => {
@@ -19,7 +21,13 @@ const TopSearch = () => {
 
 
     const leftButtons: ButtonType[] = [
-        { title: "", icon: Search, onPress: () => {} }
+        { title: "", icon: Search, onPress: () => { } }
+    ];
+
+    const dropDownOptions: DropDownOption[] = [
+        { id: "new-room", name: "New Room", onPress: () => { }, icon: PlusCircle },
+        { id: "read-all", name: "Read All", onPress: () => { }, icon: CheckCheck },
+        { id: "settings", name: "Settings", onPress: () => { }, icon: Settings }
     ];
 
     const openCamera = async () => {
@@ -50,7 +58,9 @@ const TopSearch = () => {
                     <Camera color={theme.textPrimary} size={20} />
                 </Pressable>
 
-                <EllipsisVertical color={theme.textPrimary} size={20} />
+                <DropDown dropDownOptions={dropDownOptions}>
+                    <EllipsisVertical size={20} color={theme.textPrimary} />
+                </DropDown>
             </ View>
         </View>
 

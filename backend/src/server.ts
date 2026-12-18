@@ -15,6 +15,8 @@ import { connectRedis, disconnectRedis } from './config/redis.config.js';
 
 // Sockets
 import { createSocketServer } from './config/socket.config.js';
+import registerAllSockets from './sockets/index.js';
+import checkSocketAuth from './sockets/middlewares/auth.socket.middleware.js';
 
 const app = express();
 const PORT = process.env.PORT || 5671;
@@ -44,6 +46,8 @@ const startServer = async () => {
 
         // socket server starting and returning it's instance
         const io = createSocketServer(httpServer);
+        checkSocketAuth(io);
+        registerAllSockets(io);
 
         // server starting and listening on port
         httpServer.listen(PORT, () => {
