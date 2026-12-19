@@ -19,7 +19,7 @@ const TabOptions = ({
     const { theme } = useTheme();
 
     return (
-        <View className={`rounded-full flex items-center justify-center ${focused && "bg-[var(--surface-secondary)]"}`}>
+        <View className={`rounded-full flex items-center justify-center`}>
             {iconName ? (
                 <Ionicons
                     name={iconName}

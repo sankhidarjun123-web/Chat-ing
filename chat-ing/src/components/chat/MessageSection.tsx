@@ -20,17 +20,22 @@ const MessageSection = ({ messages }: { messages: any[] }) => {
                 flexGrow: 1,
             }}
         >
-            {messages.map((item) => (
-                <View
+            {messages.map((item, i) => {
+
+                return <View
                     key={item.id}
                     style={{ transform: [{ scaleY: -1 }] }}
                 >
                     <ChatBubble
                         message={item.message}
-                        personal={item.personal}
+                        user={item.user}
+                        displayInfo={
+                            i === 0 ||
+                            messages[i - 1].user !== item.user
+                        }
                     />
                 </View>
-            ))}
+            })}
         </ScrollView>
     );
 };
