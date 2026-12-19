@@ -5,6 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import TopSearch from "@/components/chat/TopSearch";
+import TabOptions from "@/components/app/TabOptions";
+import { defaultUser } from "@/data/images";
 
 export default function TabLayout() {
 
@@ -25,15 +27,16 @@ export default function TabLayout() {
 
                         tabBarStyle: {
                             width: "100%",
-                            padding: 10,
                             display: "flex",
                             flexDirection: "row",
                             justifyContent: "center",
                             gap: 5,
                             backgroundColor: theme.background,
                             borderTopColor: theme.border,
-                            height: 60 + insets.bottom,
-                            paddingBottom: insets.bottom + 5,
+                            height: 80 + insets.bottom,
+                            paddingTop: 6,
+                            paddingBottom: insets.bottom,
+                            paddingHorizontal: 10,
                         }
                     }}>
 
@@ -42,7 +45,8 @@ export default function TabLayout() {
                         options={{
                             title: t('tabs.chats'),
                             tabBarIcon: ({ focused, size }) => (
-                                <Ionicons name="chatbubble-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
+                                <TabOptions focused={focused} iconName="chatbubble-outline"
+                                    size={size} />
                             ),
                         }}
                     />
@@ -53,7 +57,8 @@ export default function TabLayout() {
                         options={{
                             title: t('tabs.calls'),
                             tabBarIcon: ({ focused, size }) => (
-                                <Ionicons name="call-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
+                                <TabOptions focused={focused} iconName="call-outline"
+                                    size={size} />
                             ),
                         }}
                     />
@@ -64,7 +69,8 @@ export default function TabLayout() {
                         options={{
                             title: t('tabs.activity'),
                             tabBarIcon: ({ focused, size }) => (
-                                <Ionicons name="notifications-outline" size={size} color={focused ? theme.accent : theme.textSecondary} />
+                                <TabOptions focused={focused} iconName="notifications-outline"
+                                    size={size} />
                             ),
                         }}
                     />
@@ -75,7 +81,8 @@ export default function TabLayout() {
                         options={{
                             title: t('tabs.profile'),
                             tabBarIcon: ({ focused, size }) => (
-                                <Ionicons name="person-outline" size={size} color={focused ? theme.activeNavigation : theme.textSecondary} />
+                                <TabOptions focused={focused} imageSource={defaultUser}
+                                    size={size} />
                             ),
                         }}
                     />
