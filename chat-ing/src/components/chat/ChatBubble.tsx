@@ -14,19 +14,16 @@ const ChatBubble = ({
 
     const { theme } = useTheme();
     const [selected, setSelected] = useState(false);
-
     return <Pressable
     className="w-full"
     onLongPress={() => setSelected(true)}
     onPress={() => setSelected(false)}
     delayLongPress={500}>
         <View
-            className={`p-2 w-full flex justify-center
-            ${selected && "bg-[var(--surface-secondary)]"} 
+            className={`p-5 w-full flex justify-center
+            ${selected && "bg-[var(--accent)]"} 
     ${user === "You" ? "items-end" : "items-start"}`}
         >
-
-
             {/*Message Bubble having the message*/}
             <View
                 style={{
@@ -35,8 +32,8 @@ const ChatBubble = ({
                     borderRadius: 12,
                     borderBottomLeftRadius: user === "You" ? 12 : 0,
                     borderBottomRightRadius: user === "You" ? 0 : 12,
-                    backgroundColor: user === "You" ? theme.messageSent
-                        : theme.messageReceived,
+                    backgroundColor: user === "You" ? theme.messageReceived
+                        : theme.messageSent,
                     alignSelf: user === "You" ? "flex-end" : "flex-start"
                 }}
             >
@@ -59,7 +56,7 @@ const ChatBubble = ({
                     borderTopWidth: 10,
                     borderRightWidth: user === "You" ? 0 : 10,
                     borderLeftWidth: user === "You" ? 10 : 0,
-                    borderTopColor: user === "You" ? theme.messageSent : theme.messageReceived,
+                    borderTopColor: user === "You" ? theme.messageReceived : theme.messageSent,
                     borderRightColor: "transparent",
                     borderBottomColor: "transparent",
                     borderLeftColor: "transparent",

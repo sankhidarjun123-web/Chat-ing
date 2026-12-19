@@ -15,7 +15,6 @@ const MessageSection = ({ messages }: { messages: any[] }) => {
                 transform: [{ scaleY: -1 }],
             }}
             contentContainerStyle={{
-                padding: 20,
                 gap: 5,
                 flexGrow: 1,
             }}
